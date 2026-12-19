@@ -699,7 +699,7 @@ const cartMsg=()=>{const it=cartItems(),r=cartCalc(),ak=b=>{const a=gk(b);return
  return "Saya nak beli ebook tajuk di bawah\n\n"+ent.map((e,n)=>(n+1)+". "+e.join("\n")).join("\n\n")+(part.length?"\n\n"+part.map(l=>(isBn(l.id)?"Bundle ":"Promo ")+l.name+": "+l.n+" ebook RM"+pf(+l.cost.toFixed(2))).join("\n"):"")+(r.miss?"":"\n\n𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total))};
 const TC={},FR={};
 const tiers=id=>{if(TC[id])return TC[id];if(isBn(id)){const o={};BUN[+id.slice(2)].r.forEach(y=>o[y[0]]=y[1]);return TC[id]=o}const p=P[id],t={};
- if(["p40","p41","p68","p79","p85"].includes(id))return TC[id]={};
+ if(["p40","p41","p68","p85"].includes(id))return TC[id]={};
  {const fm=((p.d||"").replace(/\s*\([^)]*\)/g,"")).match(/beli\s*(\d+)\s*percuma\s*(\d+)/i);if(fm)FR[id]=[+fm[1],+fm[2]]}
  (p.d||"").replace(/\s*\([^)]*\)/g,"").split(/\s*·\s*/).forEach(s=>{
   if(/percuma|free|foc|ke atas|diskaun|preorder|ezine|\+|\//i.test(s))return;
