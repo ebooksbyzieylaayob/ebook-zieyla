@@ -141,7 +141,7 @@ input[type=search]{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
 <div class="hb"><a class="btn gold" href="#promo">Lihat promosi</a><span id="ch"></span></div>
 <div class="fan" id="fan"></div>
 </header>
-<nav id="nav" aria-label="Menu"><a href="#home" data-v="home">Home</a><a href="#penulis" data-v="penulis">Penulis</a><a href="#publication" data-v="publication">Publication</a><a href="#promo" data-v="promo">Promo</a><a href="#akan-datang" data-v="akan">Akan datang</a></nav>
+<nav id="nav" aria-label="Menu"><a href="#home" data-v="home">Home</a><a href="#penulis" data-v="penulis">Penulis</a><a href="#publication" data-v="publication">Publication</a><a href="#promo" data-v="promo">Promo</a><a href="#bundle" data-v="bundle">Bundle</a><a href="#akan-datang" data-v="akan">Akan datang</a></nav>
 <input type="search" id="q" placeholder="Cari tajuk atau penulis" aria-label="Cari tajuk atau penulis">
 <section id="promo"></section>
 <h2 id="lh"></h2>
@@ -326,7 +326,7 @@ const pcard=id=>{const p=P[id],s=st(id);
  return `<div class="pc"><span class="rb ${st(id)=="soon"?"soon":/Tinggal/.test(rib(id))?"last":""}">${rib(id)}</span><img loading="lazy" src="${IMG[imgN(id)]||""}" alt="Poster ${p.n}" data-p="${id}"><div><b>${p.n}</b><span class="deal">${dl(p.d)}</span><small>${s=="soon"?"Bermula "+fd(p.s):p.e?"Tamat "+fd(p.e):"Tarikh tamat belum dinyatakan"}</small>
  <a class="btn" style="margin-top:auto" href="${wa(wp(id))}" target="_blank" rel="noopener">Beli di WhatsApp</a></div></div>`};
 const dd=id=>P[id].e?new Date(P[id].e):new Date("2099-01-01");
-const isBundle=id=>/kombo|combo|trio|beli 2|semua \d|6 ebook/i.test(P[id].n+" "+P[id].d);
+const isBundle=id=>/kombo|combo|trio|duo|single|beli 2|semua \d|6 ebook/i.test(P[id].n+" "+P[id].d);
 const PUBL={"Aksara Jiwa":b=>b[1]=="Farisha Imani","ARUZ Publication":b=>["Fieyza Fadlina","Annis Rizani","Mizz Yana","Ogy Yusof","Elly Anaylie","Zara Azre","Side","Arfa Ardiya","Cik Fara Haniey"].includes(b[1])||(b[1]=="Azura Rahmat"&&b[0]!="Pasrah")||["Cik Doktor dan CEO Senget","Pesona Rindu yang Tertinggal","Bukan Suami Idaman Elaine","Taim Hayyaz: Misi Cinta XXXL"].includes(b[0]),"EZ Publication":b=>["Huluran Cinta Kedua","The Price of Desire"].includes(b[0]),"Raisyas Azliey Publication":b=>["Raisyas Azliey","Navellar","Humaira Anati"].includes(b[1])||["Antara Aku & Dia","Pemilik Cinta Tuan Ashman"].includes(b[0]),"Kertas Putih":b=>b[1]=="Dhiyana","Suri Mohamad Publication":b=>["Suri Mohamad","Ninie Fadli","Rose Pink","Nurfa Maris","Anggun Naddy"].includes(b[1]),"Savvy Ventures":b=>b[1]=="Durrah Fatiha","Novel Creative Publication":b=>["Fizzah Shah","Najihaniss","Nurha","Qiss Dahleeya","Yaya Abdul Rahman","Aziyana S","Hana Efriena (HE)","Aesthyqa","Lisa Muhamad","Ahjummal","Msaurora","Misshelen21"].includes(b[1]),"HD Ideal Publication":b=>["Ida Anuar","Wanie H"].includes(b[1]),"NM Publishing":b=>b[1]=="Nureen Mirza","ASZ Publication":b=>b[1]=="Aszwanee","Bona Baca Publication":b=>b[1]=="Aulia Iman","Buku Digital Publication":b=>b[1]=="Nuha Elsufi","Apika Amin Publication":b=>b[1]=="Apika Amin","Tinta Global":b=>b[1]=="Sophilea"};
 const OTH="Lain-lain";
 const pubOf=b=>Object.keys(PUBL).find(k=>PUBL[k](b))||OTH;
@@ -352,7 +352,7 @@ function list(){const el=document.getElementById("list"),lh=document.getElementB
  el.innerHTML=f.length?Object.entries(g).sort(ord).map(([a,bs])=>`<section class="au"><h3>${a}</h3>${bs.map(b=>{const p=price(b),i=B.indexOf(b);
  return `<div class="row"><i class="cv" style="--h:${hue(b[0])}${COV[b[0]]?`;background:url(${COV[b[0]]}) center/cover;font-size:0`:""}">${b[0][0]}</i><button class="t" data-b="${i}">${b[0]}${bsOf(b)}${seOf(b)}<small>${view!="penulis"?b[1]+" · ":""}${b[2]?num(b[2])+(/\D/.test(b[2])?"+ ":" ")+"muka surat":"Muka surat belum dinyatakan"}</small></button>
  <div class="pr ${p&&p.pr?"p":""}"${ppOf(b)}>${p?(p.old?`<s>RM${+p.old%1?(+p.old).toFixed(2):p.old}</s>`:"")+"RM"+(+p.v%1?(+p.v).toFixed(2):p.v)+(p.pr?"<em>Promo</em>":""):"<small>Tanya harga</small>"}${bfOf(b)}</div></div>`}).join("")}</section>`).join(""):`<p class="none">Tiada ebook dijumpai. Cuba kata kunci lain.</p>`}
-function render(){const v=(location.hash||"#home").slice(1);view=v=="akan-datang"?"akan":["home","penulis","publication","promo"].includes(v)?v:"home";
+function render(){const v=(location.hash||"#home").slice(1);view=v=="akan-datang"?"akan":["home","penulis","publication","promo","bundle"].includes(v)?v:"home";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==view));
  document.getElementById("hero").hidden=view!="home";a2.hidden=!(view=="home"&&MOB&&!a2d&&!a2s);
  document.getElementById("chips").hidden=view!="penulis";document.getElementById("pubs").hidden=view!="publication";
