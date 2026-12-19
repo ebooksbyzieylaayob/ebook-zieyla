@@ -129,6 +129,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:24px}
 #nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
 input[type=search]{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
 .sel[hidden]{display:none}
+.ad{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font:700 22px/1 Figtree,sans-serif;cursor:pointer;padding:0}.ad.on{background:var(--gold);color:var(--bt)}.ad:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#cartb{bottom:calc(78px + env(safe-area-inset-bottom,0px))}#cartb[hidden]{display:none}#cartb{background:#1c1218;color:#f3d9a3;border:1px solid #d4b06a;border-radius:99px}
+.ci{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ci img,.ci i{flex:none;width:38px;height:52px;object-fit:cover;border-radius:3px;background:var(--line)}.ci div{flex:1;line-height:1.35}.ci small{display:block;color:var(--mute)}.ci b{display:block}.ci .rm{flex:none;border:0;background:transparent;color:var(--mute);font-size:22px;cursor:pointer;padding:4px 8px}.ctot{margin:12px 0 4px;font-weight:700}.cnote{color:var(--mute);font-size:13px;margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -151,6 +154,7 @@ input[type=search]{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
 <footer>Fail ebook dihantar melalui WhatsApp atau emel, biasanya dalam tempoh 24 jam - 48 jam selepas pembayaran.</footer>
 </div>
 <a class="btn fab" aria-label="Hubungi kami di WhatsApp" href="https://wa.me/60186686199?text=Salam%2C%20saya%20nak%20tanya%20tentang%20ebook." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<button class="btn fab" id="cartb" hidden aria-label="Buka troli"></button>
 <dialog id="dlg"><div class="m" id="dm"></div></dialog>
 <script>
 const WA="60186686199",CHANNEL="";
@@ -366,7 +370,7 @@ function list(){const el=document.getElementById("list"),lh=document.getElementB
  const ord=(x,y)=>x[0]==OTH?1:y[0]==OTH?-1:x[0].localeCompare(y[0]);
  el.innerHTML=f.length?Object.entries(g).sort(ord).map(([a,bs])=>{const col=view=="home"&&!q,op=!col||OPN.has(a);return `<section class="au${col?" col":""}${col&&op?" open":""}">${col?`<h3><button class="ah" data-a="${encodeURIComponent(a)}" aria-expanded="${op}"><span>${a}</span><small>${bs.length} ebook</small><i></i></button></h3>`:`<h3>${a}</h3>`}${!op?"":bs.map(b=>{const p=price(b),i=B.indexOf(b);
  return `<div class="row"><i class="cv" style="--h:${hue(b[0])}${COV[b[0]]?`;background:url(${COV[b[0]]}) center/cover;font-size:0`:""}">${b[0][0]}</i><button class="t" data-b="${i}">${b[0]}${bsOf(b)}${seOf(b)}<small>${view!="penulis"?b[1]+" · ":""}${b[2]?num(b[2])+(/\D/.test(b[2])?"+ ":" ")+"muka surat":"Muka surat belum dinyatakan"}</small></button>
- <div class="pr ${p&&p.pr?"p":""}"${ppOf(b)}>${p?(p.old?`<s>RM${+p.old%1?(+p.old).toFixed(2):p.old}</s>`:"")+"RM"+(+p.v%1?(+p.v).toFixed(2):p.v)+(p.pr?"<em>Promo</em>":""):"<small>Tanya harga</small>"}${bfOf(b)}${bnOf(b)}</div></div>`}).join("")}</section>`}).join(""):`<p class="none">Tiada ebook dijumpai. Cuba kata kunci lain.</p>`}
+ <div class="pr ${p&&p.pr?"p":""}"${ppOf(b)}>${p?(p.old?`<s>RM${+p.old%1?(+p.old).toFixed(2):p.old}</s>`:"")+"RM"+(+p.v%1?(+p.v).toFixed(2):p.v)+(p.pr?"<em>Promo</em>":""):"<small>Tanya harga</small>"}${bfOf(b)}${bnOf(b)}</div><button class="ad${CART.has(b[0])?" on":""}" data-add="${i}" aria-label="Tambah ke troli" title="Tambah ke troli">${CART.has(b[0])?"✓":"+"}</button></div>`}).join("")}</section>`}).join(""):`<p class="none">Tiada ebook dijumpai. Cuba kata kunci lain.</p>`}
 function render(){const v=(location.hash||"#home").slice(1);view=v=="akan-datang"?"akan":["home","penulis","publication","promo","bundle"].includes(v)?v:"home";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==view));
  document.getElementById("hero").hidden=view!="home";a2.hidden=!(view=="home"&&MOB&&!a2d&&!a2s);
@@ -610,14 +614,18 @@ function openB(i){const b=B[i],p=price(b),ps=b[4].filter(x=>st(x)!="end");
  <p style="color:var(--mute)">${b[2]?num(b[2])+(/\D/.test(b[2])?"+":"")+" muka surat":""}</p>
  <p><b>Sinopsis</b><br>${S[b[0]]||"Sinopsis ebook ini akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p>
  ${ps.map(x=>`<img src="${IMG[imgN(x)]||""}" alt="Poster ${P[x].n}">`).join("")}
- <a class="btn" href="${wa(ofm(b[0],b[1],ps.length?`Promo: ${P[ps[0]].n}\n${posterUrl(ps[0])}`:"",(pr=>pr?"RM"+pr.v:"")(price(b))))}" target="_blank" rel="noopener">Beli di WhatsApp</a>`;
- dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close()}
+ <button class="btn alt" data-add="${i}" style="margin-bottom:8px">Tambah ke troli</button> <a class="btn" href="${wa(ofm(b[0],b[1],ps.length?`Promo: ${P[ps[0]].n}\n${posterUrl(ps[0])}`:"",(pr=>pr?"RM"+pr.v:"")(price(b))))}" target="_blank" rel="noopener">Beli di WhatsApp</a>`;
+ dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close();syncAd()}
 function openPS(x){const bs=B.filter(b=>b[4].includes(x));if(!bs.length)return showPoster(x,IMG[imgN(x)],"Poster "+P[x].n);
  const op=bs.length<=3?" open":"";
  dm.innerHTML=`<button class="btn alt x" id="cl">Tutup</button><h3>${P[x].n}</h3><p class="deal">${dl(P[x].d)}</p><p style="color:var(--mute)">${bs.length} ebook dalam promo ini${bs.length>3?" · tekan tajuk untuk baca sinopsis":""}</p>`+bs.map(b=>`<details class="ps"${op}><summary>${COV[b[0]]?`<img src="${COV[b[0]]}" alt="">`:"<i></i>"}<span><b>${b[0]}</b><small>${b[1]}${b[2]?" · "+num(b[2])+(/\D/.test(b[2])?"+":"")+" muka surat":""}</small></span></summary><p>${S[b[0]]||"Sinopsis akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p></details>`).join("")+`<button class="btn alt" id="pv">Lihat poster promo</button><a class="btn" href="${wa(wp(x))}" target="_blank" rel="noopener">Beli di WhatsApp</a>`;
  dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close();document.getElementById("pv").onclick=()=>showPoster(x,IMG[imgN(x)],"Poster "+P[x].n)}
 const showPoster=(x,src,alt)=>{dm.innerHTML=`<button class="btn alt x" id="cl">Tutup</button><img src="${src}" alt="${alt}">${(P[x].x||[]).map(k=>`<img src="${IMG[k]}" alt="">`).join("")}<button class="btn alt" id="sy" onclick="syn('${x}')">Baca sinopsis</button><div id="sp" hidden></div><a class="btn" href="${wa(wp(x))}" target="_blank" rel="noopener">Beli di WhatsApp</a>`;dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close()};
 document.addEventListener("click",e=>{const t=e.target;
+ const ad=t.closest&&t.closest("[data-add]");if(ad){const b=B[+ad.dataset.add];CART.has(b[0])?CART.delete(b[0]):CART.add(b[0]);saveCart();syncAd();return}
+ if(t.closest&&t.closest("#cartb")){openCart();return}
+ const rmv=t.closest&&t.closest("[data-rm]");if(rmv){CART.delete(decodeURIComponent(rmv.dataset.rm));saveCart();syncAd();openCart();return}
+ if(t.id=="cclr"){CART.clear();saveCart();syncAd();dlg.close();return}
  const pp=t.closest&&t.closest("[data-pp]");if(pp){const x=pp.dataset.pp;return showPoster(x,IMG[imgN(x)],"Poster "+P[x].n)}
  const pt=t.closest&&t.closest('[data-pt]');if(pt)return openPS(pt.dataset.pt);
  if(t.dataset.b)return openB(+t.dataset.b);
@@ -632,7 +640,19 @@ document.getElementById("chips").onchange=e=>{au=e.target.value;list()};
 document.getElementById("pubs").onchange=e=>{pu=e.target.value;list()};
 document.getElementById("fan").innerHTML=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).slice(0,3).map(i=>`<img src="${IMG[imgN(i)]}" alt="">`).join("");
 window.addEventListener("hashchange",render);
-chips();window._f=1;render();
+let CART=new Set;try{CART=new Set(JSON.parse(localStorage.getItem("cart")||"[]").filter(t=>B.some(b=>b[0]==t)))}catch(e){}
+const saveCart=()=>{try{localStorage.setItem("cart",JSON.stringify([...CART]))}catch(e){}};
+const pf=v=>+v%1?(+v).toFixed(2):v;
+function syncAd(){document.querySelectorAll("[data-add]").forEach(el=>{const on=CART.has(B[+el.dataset.add][0]);el.classList.toggle("on",on);el.textContent=el.classList.contains("ad")?(on?"✓":"+"):(on?"Dalam troli ✓ (tekan untuk buang)":"Tambah ke troli")});
+ const c=document.getElementById("cartb");c.hidden=!CART.size;c.textContent="Troli ("+CART.size+")"}
+const cartItems=()=>[...CART].map(t=>B.find(b=>b[0]==t)).filter(Boolean);
+const cartMsg=()=>"Saya nak beli ebook tajuk di bawah\n\n"+cartItems().map((b,n)=>{const p=price(b);return (n+1)+". 𝗧𝗔𝗝𝗨𝗞: "+b[0]+"\n𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1]+"\n𝗛𝗔𝗥𝗚𝗔 : "+(p?"RM"+pf(p.v):"")}).join("\n\n");
+function openCart(){const it=cartItems();
+ if(!it.length){dm.innerHTML='<button class="btn alt x" id="cl">Tutup</button><h3>Troli</h3><p>Troli kosong. Tekan butang + pada ebook untuk menambah.</p>'}
+ else{const pr=it.map(price);const sum=pr.reduce((s,p)=>s+(p?+p.v:0),0),miss=pr.some(p=>!p);
+ dm.innerHTML='<button class="btn alt x" id="cl">Tutup</button><h3>Troli ('+it.length+' ebook)</h3>'+it.map((b,n)=>`<div class="ci">${COV[b[0]]?`<img src="${COV[b[0]]}" alt="">`:"<i></i>"}<div><b>${b[0]}</b><small>${b[1]}</small><small>${pr[n]?"RM"+pf(pr[n].v):"Tanya harga"}</small></div><button class="rm" data-rm="${encodeURIComponent(b[0])}" aria-label="Buang">×</button></div>`).join("")+`<p class="ctot">Jumlah harga asing-asing: RM${pf(+sum.toFixed(2))}${miss?" + ebook tanpa harga":""}</p><p class="cnote">Harga kombo atau promo beli lebih akan dikira semasa order.</p><a class="btn" href="${wa(cartMsg())}" target="_blank" rel="noopener">Hantar ke WhatsApp</a> <button class="btn alt" id="cclr" style="margin-top:8px">Kosongkan troli</button>`}
+ if(!dlg.open)dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close()}
+chips();window._f=1;render();syncAd();
 </script>
 </body>
 </html>
