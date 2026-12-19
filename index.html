@@ -647,11 +647,36 @@ const pf=v=>+v%1?(+v).toFixed(2):v;
 function syncAd(){document.querySelectorAll("[data-add]").forEach(el=>{const on=CART.has(B[+el.dataset.add][0]);el.classList.toggle("on",on);el.textContent=el.classList.contains("ad")?(on?"✓":"+"):(on?"Dalam troli ✓ (tekan untuk buang)":"Tambah ke troli")});
  const c=document.getElementById("cartb");c.hidden=!CART.size;c.textContent="Troli ("+CART.size+")"}
 const cartItems=()=>[...CART].map(t=>B.find(b=>b[0]==t)).filter(Boolean);
-const cartMsg=()=>"Saya nak beli ebook tajuk di bawah\n\n"+cartItems().map((b,n)=>{const p=price(b);return (n+1)+". 𝗧𝗔𝗝𝗨𝗞: "+b[0]+"\n𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1]+"\n𝗛𝗔𝗥𝗚𝗔 : "+(p?"RM"+pf(p.v):"")}).join("\n\n");
+const cartMsg=()=>{const it=cartItems(),r=cartCalc();return "Saya nak beli ebook tajuk di bawah\n\n"+it.map((b,n)=>{const p=price(b);return (n+1)+". 𝗧𝗔𝗝𝗨𝗞: "+b[0]+"\n𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1]+"\n𝗛𝗔𝗥𝗚𝗔 : "+(p?"RM"+pf(p.v):"")}).join("\n\n")+(r.lines.length?"\n\n"+r.lines.map(l=>"Promo "+l.name+": "+l.n+" ebook RM"+pf(+l.cost.toFixed(2))).join("\n"):"")+(r.miss?"":"\n\n𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total))};
+const TC={};
+const tiers=id=>{if(TC[id])return TC[id];const p=P[id],t={};
+ if(["p40","p41","p68","p79","p85","p89"].includes(id))return TC[id]={};
+ (p.d||"").replace(/\s*\([^)]*\)/g,"").split(/\s*·\s*/).forEach(s=>{
+  if(/percuma|free|foc|ke atas|diskaun|preorder|ezine|\+|\//i.test(s))return;
+  const rm=s.match(/RM\s?(\d+(?:\.\d+)?)/);if(!rm)return;const pr=+rm[1];let q=0,m;
+  if(/^(single|sebuah|1 (ebook|buku|unit))/i.test(s)||/^RM[\d.]+ (sebuah|seunit)/i.test(s))q=1;
+  else if(m=s.match(/^(?:kombo|combo|pakej|beli)\s*(\d+)/i))q=+m[1];
+  else if(/trio/i.test(s))q=3;else if(/duo/i.test(s))q=2;else if(/^(kombo|combo)\b/i.test(s))q=2;
+  else if(m=s.match(/^(?:semua )?(\d+)(?: ebook| buku)?\s+RM/i))q=+m[1];
+  else if(/^RM[\d.]+$/i.test(s.trim()))q=1;
+  if(q&&!t[q])t[q]=pr});
+ if(p.pp&&!t[1])t[1]=p.pp;return TC[id]=t};
+function cartCalc(){const it=cartItems(),g={},lines=[];let total=0,miss=false;
+ it.forEach(b=>{const a=b[4].find(i=>st(i)=="on"),pr=price(b);const k=a&&Object.keys(tiers(a)).length&&pr?a:"_"+b[0];(g[k]=g[k]||[]).push({b,u:pr?+pr.v:null})});
+ Object.entries(g).forEach(([k,L])=>{
+  if(k[0]=="_"){const x=L[0];if(x.u==null)miss=true;else total+=x.u;return}
+  const t=tiers(k),n=L.length,known=L.filter(x=>x.u!=null).map(x=>x.u),unit=t[1]??(known.length?known.reduce((s,v)=>s+v,0)/known.length:null);
+  const single=L.reduce((s,x)=>s+(x.u??unit??0),0),c=[0],how=[[]];
+  for(let i=1;i<=n;i++){c[i]=Infinity;how[i]=[];
+   for(const q of Object.keys(t).map(Number)){if(q<=i&&c[i-q]+t[q]<c[i]){c[i]=c[i-q]+t[q];how[i]=[...how[i-q],q]}}
+   if(unit!=null&&c[i-1]+unit<c[i]){c[i]=c[i-1]+unit;how[i]=[...how[i-1],1]}}
+  const cost=isFinite(c[n])?c[n]:single;total+=Math.min(cost,single);
+  if(n>1&&cost<single)lines.push({n,cost,save:single-cost,name:P[k].n,how:how[n].filter(q=>q>1)})});
+ return{lines,total:+total.toFixed(2),miss}}
 function openCart(){const it=cartItems();
  if(!it.length){dm.innerHTML='<button class="btn alt x" id="cl">Tutup</button><h3>Troli</h3><p>Troli kosong. Tekan butang + pada ebook untuk menambah.</p>'}
- else{const pr=it.map(price);const sum=pr.reduce((s,p)=>s+(p?+p.v:0),0),miss=pr.some(p=>!p);
- dm.innerHTML='<button class="btn alt x" id="cl">Tutup</button><h3>Troli ('+it.length+' ebook)</h3>'+it.map((b,n)=>`<div class="ci">${COV[b[0]]?`<img src="${COV[b[0]]}" alt="">`:"<i></i>"}<div><b>${b[0]}</b><small>${b[1]}</small><small>${pr[n]?"RM"+pf(pr[n].v):"Tanya harga"}</small></div><button class="rm" data-rm="${encodeURIComponent(b[0])}" aria-label="Buang">×</button></div>`).join("")+`<p class="ctot">Jumlah harga asing-asing: RM${pf(+sum.toFixed(2))}${miss?" + ebook tanpa harga":""}</p><p class="cnote">Harga kombo atau promo beli lebih akan dikira semasa order.</p><a class="btn" href="${wa(cartMsg())}" target="_blank" rel="noopener">Hantar ke WhatsApp</a> <button class="btn alt" id="cclr" style="margin-top:8px">Kosongkan troli</button>`}
+ else{const pr=it.map(price);const R=cartCalc(),miss=R.miss;
+ dm.innerHTML='<button class="btn alt x" id="cl">Tutup</button><h3>Troli ('+it.length+' ebook)</h3>'+it.map((b,n)=>`<div class="ci">${COV[b[0]]?`<img src="${COV[b[0]]}" alt="">`:"<i></i>"}<div><b>${b[0]}</b><small>${b[1]}</small><small>${pr[n]?"RM"+pf(pr[n].v):"Tanya harga"}</small></div><button class="rm" data-rm="${encodeURIComponent(b[0])}" aria-label="Buang">×</button></div>`).join("")+`${R.lines.map(l=>`<p class="cnote" style="color:var(--rose)">${l.name}: ${l.n} ebook = RM${pf(+l.cost.toFixed(2))} (jimat RM${pf(+l.save.toFixed(2))})</p>`).join("")}<p class="ctot">Jumlah: RM${pf(R.total)}${miss?" + ebook tanpa harga":""}</p><a class="btn" href="${wa(cartMsg())}" target="_blank" rel="noopener">Hantar ke WhatsApp</a> <button class="btn alt" id="cclr" style="margin-top:8px">Kosongkan troli</button>`}
  if(!dlg.open)dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close()}
 chips();window._f=1;render();syncAd();
 </script>
