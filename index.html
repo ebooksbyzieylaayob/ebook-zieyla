@@ -313,8 +313,8 @@ const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const posterUrl=x=>[imgN(x),...(P[x].x||[])].map(k=>IMG[k]).filter(v=>v&&v.startsWith("p/")).map(v=>"https://ebookszieylaayob.pages.dev/"+v).join("\n");
 const dl=d=>d.replace(/\s*\(harga asal (RM[\d.]+)\)/g,' <s class="ho">$1</s>');
 const auth=l=>[...new Set(l.filter(Boolean))].join(", ");
-const ofm=(t,a,x)=>"Saya nak beli ebook seperti tajuk di bawah\n\n𝗧𝗔𝗝𝗨𝗞: "+t+"\n𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+(a||"")+"\nHARGA :"+(x?"\n\n"+x:"");
-const wp=x=>ofm(P[x].n,auth(B.filter(b=>b[4].includes(x)).map(b=>b[1])),posterUrl(x)?`Poster ${P[x].h?"bundle":"promo"}:\n${posterUrl(x)}`:"");
+const ofm=(t,a,x,hg)=>"Saya nak beli ebook seperti tajuk di bawah\n\n𝗧𝗔𝗝𝗨𝗞: "+t+"\n𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+(a||"")+"\n𝗛𝗔𝗥𝗚𝗔 : "+(hg||"")+(x?"\n\n"+x:"");
+const wp=x=>ofm(P[x].n,auth(B.filter(b=>b[4].includes(x)).map(b=>b[1])),posterUrl(x)?`Poster ${P[x].h?"bundle":"promo"}:\n${posterUrl(x)}`:"",P[x].pp?"RM"+P[x].pp+" setiap satu ebook":(P[x].d||"").replace(/\s*\(harga asal[^)]*\)/g,""));
 const num=n=>String(n).replace(/\D/g,"");
 const imgN=id=>+id.slice(1);
 const hue=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0),0)*7%100+320;
@@ -344,7 +344,7 @@ const bnOf=b=>{const g=BUN.find(x=>x.t.includes(b[0]));return g?`<em class="bn">
 const rm=v=>"RM"+(+v%1?(+v).toFixed(2):v);
 function bundles(){const q2=q.toLowerCase();const G=BUN.filter(g=>!q2||(g.a+" "+g.t.join(" ")).toLowerCase().includes(q2));
  document.getElementById("promo").innerHTML="<h2>Bundle ebook</h2><p class=\"none\" style=\"margin-top:-4px\">Harga biasa. Beli lebih, lebih jimat.</p>"+(G.length?G.map(g=>{const tiers=g.r.map(y=>`<div class="tr"><b>${y[0]==1?"Beli 1":"Beli "+y[0]}</b><span>${rm(y[1])}</span></div>`).join("");
- const msg=ofm(g.a,auth(g.t.map(t=>(B.find(b=>b[0]==t)||[])[1])),g.x&&P[g.x]&&posterUrl(g.x)?`Poster bundle:\n${posterUrl(g.x)}`:"");
+ const msg=ofm(g.a,auth(g.t.map(t=>(B.find(b=>b[0]==t)||[])[1])),g.x&&P[g.x]&&posterUrl(g.x)?`Poster bundle:\n${posterUrl(g.x)}`:"",g.r.map(y=>y[0]+" ebook RM"+y[1]).join(" / "));
  return `<section class="au bun"><h3>${g.a}</h3><div class="tiers">${tiers}</div>${g.note?`<p class="bnote">${g.note}</p>`:""}<div class="bl">${g.t.map(t=>{const i=B.findIndex(b=>b[0]==t);return `<button class="bt" data-b="${i}">${COV[t]?`<img src="${COV[t]}" alt="">`:""}<span>${t}</span></button>`}).join("")}</div><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">Beli di WhatsApp</a></section>`}).join(""):"<p class=\"none\">Tiada bundle ditemui.</p>")}
 function promos(){if(view=="bundle"){bundles();return}if(view=="penulis"||view=="publication"){document.getElementById("promo").innerHTML="";return}const q2=q.toLowerCase();let ids=Object.keys(P).filter(i=>st(i)!="end"&&!P[i].h).sort((a,b)=>dd(a)-dd(b));
  if(view=="bundle")ids=ids.filter(isBundle);if(view=="akan")ids=ids.filter(i=>st(i)=="soon");
@@ -609,7 +609,7 @@ function openB(i){const b=B[i],p=price(b),ps=b[4].filter(x=>st(x)!="end");
  <p style="color:var(--mute)">${b[2]?num(b[2])+(/\D/.test(b[2])?"+":"")+" muka surat":""}</p>
  <p><b>Sinopsis</b><br>${S[b[0]]||"Sinopsis ebook ini akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p>
  ${ps.map(x=>`<img src="${IMG[imgN(x)]||""}" alt="Poster ${P[x].n}">`).join("")}
- <a class="btn" href="${wa(ofm(b[0],b[1],ps.length?`Promo: ${P[ps[0]].n}\n${posterUrl(ps[0])}`:""))}" target="_blank" rel="noopener">Beli di WhatsApp</a>`;
+ <a class="btn" href="${wa(ofm(b[0],b[1],ps.length?`Promo: ${P[ps[0]].n}\n${posterUrl(ps[0])}`:"",(pr=>pr?"RM"+pr.v:"")(price(b))))}" target="_blank" rel="noopener">Beli di WhatsApp</a>`;
  dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close()}
 function openPS(x){const bs=B.filter(b=>b[4].includes(x));if(!bs.length)return showPoster(x,IMG[imgN(x)],"Poster "+P[x].n);
  const op=bs.length<=3?" open":"";
