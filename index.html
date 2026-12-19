@@ -139,6 +139,7 @@ input[type=search]{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
 .btn.blink::before{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),transparent 0 65%,var(--gold) 88%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ln 3.5s linear infinite;pointer-events:none}
 @keyframes ln{to{--a:360deg}}
 @media (prefers-reduced-motion:reduce){.btn.blink::before{animation:none}}
+.pt,.pt:focus,.pt:focus-visible,.pc *:focus,.pc *:focus-visible{outline:none;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
