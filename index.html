@@ -48,7 +48,7 @@ h2{font:700 21px Fraunces,Georgia,serif;margin:26px 0 10px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
 .chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 14px;font:600 14px Figtree,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
-.au{margin-top:22px}.au h3{font:700 18px Fraunces,Georgia,serif;margin:0 0 4px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
+.au.col{margin-top:0;border-bottom:1px solid var(--line)}.au.col h3{border:0;margin:0;padding:0}.ah{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:15px 2px;cursor:pointer;font:700 18px Fraunces,Georgia,serif;color:var(--ink)}.ah span{flex:1}.ah small{font:500 13px Figtree,sans-serif;color:var(--mute)}.ah i{width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s;margin:0 4px 3px}.au.open .ah i{transform:rotate(-135deg);margin-bottom:-3px}.au{margin-top:22px}.au h3{font:700 18px Fraunces,Georgia,serif;margin:0 0 4px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
 .row button.t{all:unset;cursor:pointer;font-weight:600;color:var(--ink);line-height:1.35}
 .row button.t:hover{color:var(--rose)}.row button.t:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -351,6 +351,7 @@ function chips(){const a=[...new Set(B.map(b=>b[1]))].sort((x,y)=>x.localeCompar
  document.getElementById("chips").innerHTML=["",...a].map(x=>`<option value="${x}"${x==au?" selected":""}>${x||"Semua penulis ("+a.length+")"}${x?" ("+B.filter(b=>b[1]==x).length+")":""}</option>`).join("");
  const ps=[...Object.keys(PUBL),OTH].filter(k=>B.some(b=>pubOf(b)==k));
  document.getElementById("pubs").innerHTML=["",...ps].map(x=>`<option value="${x}"${x==pu?" selected":""}>${x||"Semua publication ("+ps.length+")"}${x?" ("+B.filter(b=>pubOf(b)==x).length+")":""}</option>`).join("")}
+const OPN=new Set();
 function list(){const el=document.getElementById("list"),lh=document.getElementById("lh");
  if(view=="promo"||view=="bundle"||view=="akan"){el.innerHTML="";lh.hidden=true;return}
  lh.hidden=false;lh.textContent=q?"Hasil carian":"Semua ebook";
@@ -358,9 +359,9 @@ function list(){const el=document.getElementById("list"),lh=document.getElementB
  const f=B.filter(b=>(view!="penulis"||!au||b[1]==au)&&(view!="publication"||!pu||pubOf(b)==pu)&&(b[0]+" "+b[1]).toLowerCase().includes(q.toLowerCase()));
  const g={};f.forEach(b=>(g[gk(b)]??=[]).push(b));
  const ord=(x,y)=>x[0]==OTH?1:y[0]==OTH?-1:x[0].localeCompare(y[0]);
- el.innerHTML=f.length?Object.entries(g).sort(ord).map(([a,bs])=>`<section class="au"><h3>${a}</h3>${bs.map(b=>{const p=price(b),i=B.indexOf(b);
+ el.innerHTML=f.length?Object.entries(g).sort(ord).map(([a,bs])=>{const col=view=="home"&&!q,op=!col||OPN.has(a);return `<section class="au${col?" col":""}${col&&op?" open":""}">${col?`<h3><button class="ah" data-a="${encodeURIComponent(a)}" aria-expanded="${op}"><span>${a}</span><small>${bs.length} ebook</small><i></i></button></h3>`:`<h3>${a}</h3>`}${!op?"":bs.map(b=>{const p=price(b),i=B.indexOf(b);
  return `<div class="row"><i class="cv" style="--h:${hue(b[0])}${COV[b[0]]?`;background:url(${COV[b[0]]}) center/cover;font-size:0`:""}">${b[0][0]}</i><button class="t" data-b="${i}">${b[0]}${bsOf(b)}${seOf(b)}<small>${view!="penulis"?b[1]+" · ":""}${b[2]?num(b[2])+(/\D/.test(b[2])?"+ ":" ")+"muka surat":"Muka surat belum dinyatakan"}</small></button>
- <div class="pr ${p&&p.pr?"p":""}"${ppOf(b)}>${p?(p.old?`<s>RM${+p.old%1?(+p.old).toFixed(2):p.old}</s>`:"")+"RM"+(+p.v%1?(+p.v).toFixed(2):p.v)+(p.pr?"<em>Promo</em>":""):"<small>Tanya harga</small>"}${bfOf(b)}${bnOf(b)}</div></div>`}).join("")}</section>`).join(""):`<p class="none">Tiada ebook dijumpai. Cuba kata kunci lain.</p>`}
+ <div class="pr ${p&&p.pr?"p":""}"${ppOf(b)}>${p?(p.old?`<s>RM${+p.old%1?(+p.old).toFixed(2):p.old}</s>`:"")+"RM"+(+p.v%1?(+p.v).toFixed(2):p.v)+(p.pr?"<em>Promo</em>":""):"<small>Tanya harga</small>"}${bfOf(b)}${bnOf(b)}</div></div>`}).join("")}</section>`}).join(""):`<p class="none">Tiada ebook dijumpai. Cuba kata kunci lain.</p>`}
 function render(){const v=(location.hash||"#home").slice(1);view=v=="akan-datang"?"akan":["home","penulis","publication","promo","bundle"].includes(v)?v:"home";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==view));
  document.getElementById("hero").hidden=view!="home";a2.hidden=!(view=="home"&&MOB&&!a2d&&!a2s);
@@ -541,6 +542,7 @@ const showPoster=(x,src,alt)=>{dm.innerHTML=`<button class="btn alt x" id="cl">T
 document.addEventListener("click",e=>{const t=e.target;
  const pp=t.closest&&t.closest("[data-pp]");if(pp){const x=pp.dataset.pp;return showPoster(x,IMG[imgN(x)],"Poster "+P[x].n)}
  if(t.dataset.b)return openB(+t.dataset.b);
+ const ta=t.closest("[data-a]");if(ta){const k=decodeURIComponent(ta.dataset.a);OPN.has(k)?OPN.delete(k):OPN.add(k);const y=ta.getBoundingClientRect().top;list();const n=[...document.querySelectorAll("[data-a]")].find(x=>x.dataset.a==ta.dataset.a);if(n)window.scrollBy(0,n.getBoundingClientRect().top-y);return}
  const tb=t.closest("[data-b]");if(tb)return openB(+tb.dataset.b);
  if(t.dataset.a!==undefined&&t.classList.contains("chip")){au=t.dataset.a;chips();list()}
  if(t.dataset.p)showPoster(t.dataset.p,t.src,t.alt);
