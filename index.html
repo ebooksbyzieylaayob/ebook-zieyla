@@ -660,9 +660,10 @@ const cartMsg=()=>{const it=cartItems(),r=cartCalc(),ak=b=>{const a=b[4].find(i=
   ent.push(g.full?["𝗧𝗔𝗝𝗨𝗞: "+P[g.id].n,"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)]:["𝗧𝗔𝗝𝗨𝗞:\n"+bs.map(b=>"• "+b[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)])});
  const part=r.lines.filter(l=>!gs[l.id]);
  return "Saya nak beli ebook tajuk di bawah\n\n"+ent.map((e,n)=>(n+1)+". "+e.join("\n")).join("\n\n")+(part.length?"\n\n"+part.map(l=>"Promo "+l.name+": "+l.n+" ebook RM"+pf(+l.cost.toFixed(2))).join("\n"):"")+(r.miss?"":"\n\n𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total))};
-const TC={};
+const TC={},FR={};
 const tiers=id=>{if(TC[id])return TC[id];const p=P[id],t={};
  if(["p40","p41","p68","p79","p85","p89"].includes(id))return TC[id]={};
+ {const fm=((p.d||"").replace(/\s*\([^)]*\)/g,"")).match(/beli\s*(\d+)\s*percuma\s*(\d+)/i);if(fm)FR[id]=[+fm[1],+fm[2]]}
  (p.d||"").replace(/\s*\([^)]*\)/g,"").split(/\s*·\s*/).forEach(s=>{
   if(/percuma|free|foc|ke atas|diskaun|preorder|ezine|\+|\//i.test(s))return;
   const rm=s.match(/RM\s?(\d+(?:\.\d+)?)/);if(!rm)return;const pr=+rm[1];let q=0,m;
@@ -674,10 +675,11 @@ const tiers=id=>{if(TC[id])return TC[id];const p=P[id],t={};
   if(q&&!t[q])t[q]=pr});
  if(p.pp&&!t[1])t[1]=p.pp;return TC[id]=t};
 function cartCalc(){const it=cartItems(),g={},lines=[],groups=[];let total=0,miss=false;
- it.forEach(b=>{const a=b[4].find(i=>st(i)=="on"),pr=price(b);const k=a&&Object.keys(tiers(a)).length&&pr?a:"_"+b[0];(g[k]=g[k]||[]).push({b,u:pr?+pr.v:null})});
+ it.forEach(b=>{const a=b[4].find(i=>st(i)=="on"),pr=price(b);const k=a&&(Object.keys(tiers(a)).length||FR[a])&&pr?a:"_"+b[0];(g[k]=g[k]||[]).push({b,u:pr?+pr.v:null})});
  Object.entries(g).forEach(([k,L])=>{
   if(k[0]=="_"){const x=L[0];if(x.u==null)miss=true;else total+=x.u;return}
-  const t=tiers(k),n=L.length,known=L.filter(x=>x.u!=null).map(x=>x.u),unit=t[1]??(known.length?known.reduce((s,v)=>s+v,0)/known.length:null);
+  const t={...tiers(k)},n=L.length,known=L.filter(x=>x.u!=null).map(x=>x.u),unit=t[1]??(known.length?known.reduce((s,v)=>s+v,0)/known.length:null);
+  if(FR[k]&&unit!=null)t[FR[k][0]+FR[k][1]]=FR[k][0]*unit;
   const single=L.reduce((s,x)=>s+(x.u??unit??0),0),c=[0],how=[[]];
   for(let i=1;i<=n;i++){c[i]=Infinity;how[i]=[];
    for(const q of Object.keys(t).map(Number)){if(q<=i&&c[i-q]+t[q]<c[i]){c[i]=c[i-q]+t[q];how[i]=[...how[i-q],q]}}
