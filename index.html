@@ -383,7 +383,7 @@ function chips(){const a=[...new Set(B.map(b=>b[1]))].sort((x,y)=>x.localeCompar
 const OPN=new Set();
 function bestSec(){const s=document.getElementById("bsec");if(!s)return;const L=B.map((b,i)=>[b,i]).filter(x=>BS.has(x[0][0]));
  if(view!="home"||q||!L.length){s.hidden=true;return}s.hidden=false;
- s.innerHTML=`<h2>👍🏻 Best Seller</h2><p class="none" style="margin:-4px 0 10px">Ebook paling laris. Tekan kad untuk lihat butiran.</p><div class="bsr">`+L.map(([b,i])=>{const p=price(b);return `<div class="bc"><button class="bk" data-b="${i}">${COV[b[0]]?`<img src="${COV[b[0]]}" alt="" loading="lazy">`:`<i class="nc">${b[0][0]}</i>`}<b>${b[0]}</b><small>${b[1]}</small><span class="bp">${p?"RM"+pf(+p.v):"Tanya harga"}</span></button><button class="ad${CART.has(b[0])?" on":""}" data-add="${i}" aria-label="Tambah ke troli">${CART.has(b[0])?ICO_ON:ICO_ADD}</button></div>`}).join("")+`</div>`}
+ s.innerHTML=`<h2>★ Best Seller</h2><p class="none" style="margin:-4px 0 10px">Ebook paling laris. Tekan kad untuk lihat butiran.</p><div class="bsr">`+L.map(([b,i])=>{const p=price(b);return `<div class="bc"><button class="bk" data-b="${i}">${COV[b[0]]?`<img src="${COV[b[0]]}" alt="" loading="lazy">`:`<i class="nc">${b[0][0]}</i>`}<b>${b[0]}</b><small>${b[1]}</small><span class="bp">${p?"RM"+pf(+p.v):"Tanya harga"}</span></button><button class="ad${CART.has(b[0])?" on":""}" data-add="${i}" aria-label="Tambah ke troli">${CART.has(b[0])?ICO_ON:ICO_ADD}</button></div>`}).join("")+`</div>`}
 function list(){bestSec();const el=document.getElementById("list"),lh=document.getElementById("lh");
  if(view=="promo"||view=="bundle"||view=="akan"||(view=="home"&&!q)){el.innerHTML="";lh.hidden=true;return}
  lh.hidden=false;lh.textContent=q?"Hasil carian":"Semua ebook";
