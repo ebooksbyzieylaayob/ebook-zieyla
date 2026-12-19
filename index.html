@@ -314,7 +314,7 @@ const posterUrl=x=>[imgN(x),...(P[x].x||[])].map(k=>IMG[k]).filter(v=>v&&v.start
 const dl=d=>d.replace(/\s*\(harga asal (RM[\d.]+)\)/g,' <s class="ho">$1</s>');
 const auth=l=>[...new Set(l.filter(Boolean))].join(", ");
 const ofm=(t,a,x,hg)=>"Saya nak beli ebook tajuk di bawah\n\n𝗧𝗔𝗝𝗨𝗞: "+t+"\n𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+(a||"")+"\n𝗛𝗔𝗥𝗚𝗔 : "+(hg||"")+(x?"\n\n"+x:"");
-const wp=x=>ofm(P[x].n,auth(B.filter(b=>b[4].includes(x)).map(b=>b[1])),posterUrl(x)?`Poster ${P[x].h?"bundle":"promo"}:\n${posterUrl(x)}`:"",P[x].pp?"RM"+P[x].pp:(P[x].d||"").replace(/\s*\(harga asal[^)]*\)/g,""));
+const wp=x=>ofm(P[x].n,auth(B.filter(b=>b[4].includes(x)).map(b=>b[1])),posterUrl(x)?`Poster ${P[x].h?"bundle":"promo"}:\n${posterUrl(x)}`:"",(P[x].d||"").replace(/\s*\([^)]*\)/g,"").split(/\s*·\s*/).join(" / "));
 const num=n=>String(n).replace(/\D/g,"");
 const imgN=id=>+id.slice(1);
 const hue=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0),0)*7%100+320;
