@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ebookszieylaayob.pages.dev/sitemap.xml
