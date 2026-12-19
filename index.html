@@ -650,11 +650,13 @@ const pf=v=>+v%1?(+v).toFixed(2):v;
 function syncAd(){document.querySelectorAll("[data-add]").forEach(el=>{const on=CART.has(B[+el.dataset.add][0]);el.classList.toggle("on",on);el.innerHTML=el.classList.contains("ad")?(on?ICO_ON:ICO_ADD):(on?"Dalam troli ✓ (tekan untuk buang)":"Tambah ke troli")});
  const c=document.getElementById("cartb");c.hidden=!CART.size;c.innerHTML=ICO_ADD.replace('width="20" height="20"','width="26" height="26"')+"<span class=\"cb\">"+CART.size+"</span>";c.setAttribute("aria-label","Buka troli ("+CART.size+" ebook)");document.querySelectorAll("[data-cart]").forEach(el=>{el.hidden=!CART.size;el.textContent="Lihat troli ("+CART.size+")"})}
 const cartItems=()=>[...CART].map(t=>B.find(b=>b[0]==t)).filter(Boolean);
-const cartMsg=()=>{const it=cartItems(),r=cartCalc(),full=r.lines.filter(l=>l.full),fk=new Set(full.map(l=>l.id)),pk=b=>{const a=b[4].find(i=>st(i)=="on");return a&&fk.has(a)?a:null};
- const ent=it.filter(b=>!pk(b)).map(b=>{const p=price(b);return["𝗧𝗔𝗝𝗨𝗞: "+b[0],"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1],"𝗛𝗔𝗥𝗚𝗔 : "+(p?"RM"+pf(p.v):"")]});
- full.forEach(l=>ent.push(["𝗧𝗔𝗝𝗨𝗞: "+P[l.id].n,"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(it.filter(b=>pk(b)==l.id).map(b=>b[1])),"𝗛𝗔𝗥𝗚𝗔 : RM"+pf(+l.cost.toFixed(2))]));
- const part=r.lines.filter(l=>!l.full);
- return "Saya nak beli ebook tajuk di bawah\n\n"+ent.map((e,n)=>(n+1)+". "+e.join("\n")).join("\n\n")+(part.length?"\n\n"+part.map(l=>"Promo "+l.name+": "+l.n+" ebook RM"+pf(+l.cost.toFixed(2))).join("\n"):"")+(r.miss?"":"\n\n𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total))};
+const cartMsg=()=>{const it=cartItems(),r=cartCalc(),ak=b=>{const a=b[4].find(i=>st(i)=="on");return a&&r.groups.some(g=>g.id==a)?a:null};
+ const gs={};r.groups.forEach(g=>{const bs=it.filter(b=>ak(b)==g.id);if(g.n>1&&(g.full||new Set(bs.map(b=>b[1])).size==1))gs[g.id]=g});
+ const ent=it.filter(b=>!gs[ak(b)]).map(b=>{const p=price(b);return["𝗧𝗔𝗝𝗨𝗞: "+b[0],"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1],"𝗛𝗔𝗥𝗚𝗔 : "+(p?"RM"+pf(p.v):"")]});
+ Object.values(gs).forEach(g=>{const bs=it.filter(b=>ak(b)==g.id),hg="𝗛𝗔𝗥𝗚𝗔 : RM"+pf(+g.cost.toFixed(2));
+  ent.push(g.full?["𝗧𝗔𝗝𝗨𝗞: "+P[g.id].n,"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg]:["𝗧𝗔𝗝𝗨𝗞:\n"+bs.map((b,n)=>(n+1)+". "+b[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+bs[0][1],hg])});
+ const part=r.lines.filter(l=>!gs[l.id]);
+ return "Saya nak beli ebook tajuk di bawah\n\n"+(c=>ent.map(e=>(e[0].startsWith("𝗧𝗔𝗝𝗨𝗞:\n")?"":(++c)+". ")+e.join("\n")))(0).join("\n\n")+(part.length?"\n\n"+part.map(l=>"Promo "+l.name+": "+l.n+" ebook RM"+pf(+l.cost.toFixed(2))).join("\n"):"")+(r.miss?"":"\n\n𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total))};
 const TC={};
 const tiers=id=>{if(TC[id])return TC[id];const p=P[id],t={};
  if(["p40","p41","p68","p79","p85","p89"].includes(id))return TC[id]={};
@@ -668,7 +670,7 @@ const tiers=id=>{if(TC[id])return TC[id];const p=P[id],t={};
   else if(/^RM[\d.]+$/i.test(s.trim()))q=1;
   if(q&&!t[q])t[q]=pr});
  if(p.pp&&!t[1])t[1]=p.pp;return TC[id]=t};
-function cartCalc(){const it=cartItems(),g={},lines=[];let total=0,miss=false;
+function cartCalc(){const it=cartItems(),g={},lines=[],groups=[];let total=0,miss=false;
  it.forEach(b=>{const a=b[4].find(i=>st(i)=="on"),pr=price(b);const k=a&&Object.keys(tiers(a)).length&&pr?a:"_"+b[0];(g[k]=g[k]||[]).push({b,u:pr?+pr.v:null})});
  Object.entries(g).forEach(([k,L])=>{
   if(k[0]=="_"){const x=L[0];if(x.u==null)miss=true;else total+=x.u;return}
@@ -677,9 +679,9 @@ function cartCalc(){const it=cartItems(),g={},lines=[];let total=0,miss=false;
   for(let i=1;i<=n;i++){c[i]=Infinity;how[i]=[];
    for(const q of Object.keys(t).map(Number)){if(q<=i&&c[i-q]+t[q]<c[i]){c[i]=c[i-q]+t[q];how[i]=[...how[i-q],q]}}
    if(unit!=null&&c[i-1]+unit<c[i]){c[i]=c[i-1]+unit;how[i]=[...how[i-1],1]}}
-  const cost=isFinite(c[n])?c[n]:single;total+=Math.min(cost,single);
+  const cost=isFinite(c[n])?c[n]:single;total+=Math.min(cost,single);groups.push({id:k,n,cost:Math.min(cost,single),full:n==B.filter(b=>b[4].includes(k)).length});
   if(n>1&&cost<single)lines.push({id:k,n,cost,save:single-cost,name:P[k].n,full:n==B.filter(b=>b[4].includes(k)).length,how:how[n].filter(q=>q>1)})});
- return{lines,total:+total.toFixed(2),miss}}
+ return{lines,groups,total:+total.toFixed(2),miss}}
 function openCart(){const it=cartItems();
  if(!it.length){dm.innerHTML='<button class="btn alt x" id="cl">Tutup</button><h3>Troli</h3><p>Troli kosong. Tekan butang + pada ebook untuk menambah.</p>'}
  else{const pr=it.map(price);const R=cartCalc(),miss=R.miss;
