@@ -296,6 +296,8 @@ const T=new Date(),td=T.getFullYear()+"-"+String(T.getMonth()+1).padStart(2,"0")
 const fd=s=>{const[a,b,c]=s.split("-");return +c+" "+M[b-1]+" "+a};
 const st=id=>{const p=P[id];return p.s&&td<p.s?"soon":p.e&&td>p.e?"end":"on"};
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+const posterUrl=x=>[imgN(x),...(P[x].x||[])].map(k=>IMG[k]).filter(v=>v&&v.startsWith("p/")).map(v=>"https://ebookszieylaayob.pages.dev/"+v).join("\n");
+const wp=x=>`Salam, saya nak tempah promo “${P[x].n}” (${P[x].d}).`+(posterUrl(x)?`\n\nPoster promo:\n${posterUrl(x)}`:"");
 const num=n=>String(n).replace(/\D/g,"");
 const imgN=id=>+id.slice(1);
 const hue=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0),0)*7%100+320;
@@ -305,7 +307,7 @@ const price=b=>{const a=b[4].find(i=>st(i)=="on");
  return b[3]?{v:b[3]}:null};
 const pcard=id=>{const p=P[id],s=st(id);
  return `<div class="pc"><span class="rb ${st(id)=="soon"?"soon":/Tinggal/.test(rib(id))?"last":""}">${rib(id)}</span><img loading="lazy" src="${IMG[imgN(id)]||""}" alt="Poster ${p.n}" data-p="${id}"><div><b>${p.n}</b><span class="deal">${p.d}</span><small>${s=="soon"?"Bermula "+fd(p.s):p.e?"Tamat "+fd(p.e):"Tarikh tamat belum dinyatakan"}</small>
- <a class="btn" style="margin-top:auto" href="${wa(`Salam, saya nak tempah promo “${p.n}” (${p.d}).`)}" target="_blank" rel="noopener">Tempah di WhatsApp</a></div></div>`};
+ <a class="btn" style="margin-top:auto" href="${wa(wp(id))}" target="_blank" rel="noopener">Tempah di WhatsApp</a></div></div>`};
 const dd=id=>P[id].e?new Date(P[id].e):new Date("2099-01-01");
 const isBundle=id=>/kombo|combo|trio|beli 2|semua \d|6 ebook/i.test(P[id].n+" "+P[id].d);
 const PUBL={"Aksara Jiwa":b=>b[1]=="Farisha Imani","ARUZ Publication":b=>["Fieyza Fadlina","Annis Rizani","Mizz Yana","Ogy Yusof","Elly Anaylie","Zara Azre","Side","Arfa Ardiya","Cik Fara Haniey"].includes(b[1])||(b[1]=="Azura Rahmat"&&b[0]!="Pasrah")||["Cik Doktor dan CEO Senget","Pesona Rindu yang Tertinggal","Bukan Suami Idaman Elaine","Taim Hayyaz: Misi Cinta XXXL"].includes(b[0]),"EZ Publication":b=>["Huluran Cinta Kedua","The Price of Desire"].includes(b[0]),"Raisyas Azliey Publication":b=>["Raisyas Azliey","Navellar","Humaira Anati"].includes(b[1])||["Antara Aku & Dia","Pemilik Cinta Tuan Ashman"].includes(b[0]),"Kertas Putih":b=>b[1]=="Dhiyana","Suri Mohamad Publication":b=>["Suri Mohamad","Ninie Fadli","Rose Pink","Nurfa Maris","Anggun Naddy"].includes(b[1]),"Savvy Ventures":b=>b[1]=="Durrah Fatiha","Novel Creative Publication":b=>["Fizzah Shah","Najihaniss","Nurha","Qiss Dahleeya","Yaya Abdul Rahman","Aziyana S","Hana Efriena (HE)","Aesthyqa","Lisa Muhamad","Ahjummal","Msaurora","Misshelen21"].includes(b[1]),"HD Ideal Publication":b=>["Ida Anuar","Wanie H"].includes(b[1]),"NM Publishing":b=>b[1]=="Nureen Mirza","ASZ Publication":b=>b[1]=="Aszwanee","Bona Baca Publication":b=>b[1]=="Aulia Iman","Buku Digital Publication":b=>b[1]=="Nuha Elsufi","Apika Amin Publication":b=>b[1]=="Apika Amin","Tinta Global":b=>b[1]=="Sophilea"};
@@ -482,13 +484,13 @@ function openB(i){const b=B[i],p=price(b),ps=b[4].filter(x=>st(x)!="end");
  <p style="color:var(--mute)">${b[2]?num(b[2])+(/\D/.test(b[2])?"+":"")+" muka surat":""}</p>
  <p><b>Sinopsis</b><br>${S[b[0]]||"Sinopsis ebook ini akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p>
  ${ps.map(x=>`<img src="${IMG[imgN(x)]||""}" alt="Poster ${P[x].n}">`).join("")}
- <a class="btn" href="${wa(`Salam, saya nak beli ebook “${b[0]}” oleh ${b[1]}.`)}" target="_blank" rel="noopener">Beli di WhatsApp</a>`;
+ <a class="btn" href="${wa(`Salam, saya nak beli ebook “${b[0]}” oleh ${b[1]}.`+(ps.length?`\n\nPromo: ${P[ps[0]].n}\n${posterUrl(ps[0])}`:""))}" target="_blank" rel="noopener">Beli di WhatsApp</a>`;
  dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close()}
 document.addEventListener("click",e=>{const t=e.target;
  if(t.dataset.b)return openB(+t.dataset.b);
  const tb=t.closest("[data-b]");if(tb)return openB(+tb.dataset.b);
  if(t.dataset.a!==undefined&&t.classList.contains("chip")){au=t.dataset.a;chips();list()}
- if(t.dataset.p){const x=t.dataset.p;dm.innerHTML=`<button class="btn alt x" id="cl">Tutup</button><img src="${t.src}" alt="${t.alt}">${(P[x].x||[]).map(k=>`<img src="${IMG[k]}" alt="">`).join("")}<button class="btn alt" id="sy" onclick="syn('${x}')">Baca sinopsis</button><div id="sp" hidden></div><a class="btn" href="${wa(`Salam, saya nak tempah promo “${P[x].n}” (${P[x].d}).`)}" target="_blank" rel="noopener">Tempah di WhatsApp</a>`;dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close()}
+ if(t.dataset.p){const x=t.dataset.p;dm.innerHTML=`<button class="btn alt x" id="cl">Tutup</button><img src="${t.src}" alt="${t.alt}">${(P[x].x||[]).map(k=>`<img src="${IMG[k]}" alt="">`).join("")}<button class="btn alt" id="sy" onclick="syn('${x}')">Baca sinopsis</button><div id="sp" hidden></div><a class="btn" href="${wa(wp(x))}" target="_blank" rel="noopener">Tempah di WhatsApp</a>`;dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close()}
  if(t===dlg)dlg.close()});
 document.getElementById("q").oninput=e=>{q=e.target.value;promos();list()};
 if(CHANNEL)document.getElementById("ch").innerHTML=`<a class="btn alt" href="${CHANNEL}" target="_blank" rel="noopener">Ikuti Saluran WhatsApp untuk info promo</a>`;
