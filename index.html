@@ -641,8 +641,8 @@ document.getElementById("chips").onchange=e=>{au=e.target.value;list()};
 document.getElementById("pubs").onchange=e=>{pu=e.target.value;list()};
 document.getElementById("fan").innerHTML=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).slice(0,3).map(i=>`<img src="${IMG[imgN(i)]}" alt="">`).join("");
 window.addEventListener("hashchange",render);
-let CART=new Set;try{CART=new Set(JSON.parse(localStorage.getItem("cart")||"[]").filter(t=>B.some(b=>b[0]==t)))}catch(e){}
-const saveCart=()=>{try{localStorage.setItem("cart",JSON.stringify([...CART]))}catch(e){}};
+const CART=new Set;try{localStorage.removeItem("cart")}catch(e){}
+const saveCart=()=>{};
 const pf=v=>+v%1?(+v).toFixed(2):v;
 function syncAd(){document.querySelectorAll("[data-add]").forEach(el=>{const on=CART.has(B[+el.dataset.add][0]);el.classList.toggle("on",on);el.textContent=el.classList.contains("ad")?(on?"✓":"+"):(on?"Dalam troli ✓ (tekan untuk buang)":"Tambah ke troli")});
  const c=document.getElementById("cartb");c.hidden=!CART.size;c.textContent="Troli ("+CART.size+")"}
