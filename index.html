@@ -313,7 +313,7 @@ const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const posterUrl=x=>[imgN(x),...(P[x].x||[])].map(k=>IMG[k]).filter(v=>v&&v.startsWith("p/")).map(v=>"https://ebookszieylaayob.pages.dev/"+v).join("\n");
 const dl=d=>d.replace(/\s*\(harga asal (RM[\d.]+)\)/g,' <s class="ho">$1</s>');
 const auth=l=>[...new Set(l.filter(Boolean))].join(", ");
-const ofm=(t,a,x)=>"Salam, Saya nak beli ebook\n\n𝗢𝗥𝗗𝗘𝗥 𝗙𝗢𝗥𝗠\n\n𝗗𝗦: Zila Ayob\n\n𝗡𝗔𝗠𝗔 𝗣𝗘𝗠𝗕𝗘𝗟𝗜:\n𝗡𝗢 𝗣𝗛𝗢𝗡𝗘 :\n𝗘𝗠𝗔𝗜𝗟:\n𝗧𝗔𝗝𝗨𝗞: "+t+"\n𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+(a||"")+(x?"\n\n"+x:"");
+const ofm=(t,a,x)=>"Saya nak beli ebook seperti tajuk di bawah\n\n𝗧𝗔𝗝𝗨𝗞: "+t+"\n𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+(a||"")+"\nHARGA :"+(x?"\n\n"+x:"");
 const wp=x=>ofm(P[x].n,auth(B.filter(b=>b[4].includes(x)).map(b=>b[1])),posterUrl(x)?`Poster ${P[x].h?"bundle":"promo"}:\n${posterUrl(x)}`:"");
 const num=n=>String(n).replace(/\D/g,"");
 const imgN=id=>+id.slice(1);
