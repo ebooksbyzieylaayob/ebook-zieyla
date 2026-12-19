@@ -53,7 +53,7 @@ h2{font:700 21px Fraunces,Georgia,serif;margin:26px 0 10px}
 .row button.t{all:unset;cursor:pointer;font-weight:600;color:var(--ink);line-height:1.35}
 .row button.t:hover{color:var(--rose)}.row button.t:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row small{display:block;color:var(--mute);font-weight:400}
-.pr{text-align:right;flex:none;font-weight:700}.pr s{display:block;color:var(--mute);font-weight:400;font-size:13px}.pr em{display:block;font-style:normal;color:var(--rose);font-size:12px}
+.ho{color:var(--mute);font-weight:400;margin-left:4px}.pr{text-align:right;flex:none;font-weight:700}.pr s{display:block;color:var(--mute);font-weight:400;font-size:13px}.pr em{display:block;font-style:normal;color:var(--rose);font-size:12px}
 .pr.p{color:var(--rose)}
 .none{color:var(--mute);padding:24px 0}
 footer{padding:30px 0 40px;color:var(--mute);font-size:14px}
@@ -307,6 +307,7 @@ const fd=s=>{const[a,b,c]=s.split("-");return +c+" "+M[b-1]+" "+a};
 const st=id=>{const p=P[id];return p.s&&td<p.s?"soon":p.e&&td>p.e?"end":"on"};
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const posterUrl=x=>[imgN(x),...(P[x].x||[])].map(k=>IMG[k]).filter(v=>v&&v.startsWith("p/")).map(v=>"https://ebookszieylaayob.pages.dev/"+v).join("\n");
+const dl=d=>d.replace(/\s*\(harga asal (RM[\d.]+)\)/g,' <s class="ho">$1</s>');
 const wp=x=>`Salam, saya nak tempah promo “${P[x].n}” (${P[x].d}).`+(posterUrl(x)?`\n\nPoster promo:\n${posterUrl(x)}`:"");
 const num=n=>String(n).replace(/\D/g,"");
 const imgN=id=>+id.slice(1);
@@ -322,7 +323,7 @@ const price=b=>{const a=b[4].find(i=>st(i)=="on");
  if(a){const v=b[5]??P[a].pp;if(v)return{v,old:b[3]&&b[3]>v?b[3]:0,pr:1,tag:P[a].n}}
  return b[3]?{v:b[3]}:null};
 const pcard=id=>{const p=P[id],s=st(id);
- return `<div class="pc"><span class="rb ${st(id)=="soon"?"soon":/Tinggal/.test(rib(id))?"last":""}">${rib(id)}</span><img loading="lazy" src="${IMG[imgN(id)]||""}" alt="Poster ${p.n}" data-p="${id}"><div><b>${p.n}</b><span class="deal">${p.d}</span><small>${s=="soon"?"Bermula "+fd(p.s):p.e?"Tamat "+fd(p.e):"Tarikh tamat belum dinyatakan"}</small>
+ return `<div class="pc"><span class="rb ${st(id)=="soon"?"soon":/Tinggal/.test(rib(id))?"last":""}">${rib(id)}</span><img loading="lazy" src="${IMG[imgN(id)]||""}" alt="Poster ${p.n}" data-p="${id}"><div><b>${p.n}</b><span class="deal">${dl(p.d)}</span><small>${s=="soon"?"Bermula "+fd(p.s):p.e?"Tamat "+fd(p.e):"Tarikh tamat belum dinyatakan"}</small>
  <a class="btn" style="margin-top:auto" href="${wa(wp(id))}" target="_blank" rel="noopener">Tempah di WhatsApp</a></div></div>`};
 const dd=id=>P[id].e?new Date(P[id].e):new Date("2099-01-01");
 const isBundle=id=>/kombo|combo|trio|beli 2|semua \d|6 ebook/i.test(P[id].n+" "+P[id].d);
@@ -511,7 +512,7 @@ function syn(x){const sp=document.getElementById("sp"),sy=document.getElementByI
 const dlg=document.getElementById("dlg"),dm=document.getElementById("dm");
 function openB(i){const b=B[i],p=price(b),ps=b[4].filter(x=>st(x)!="end");
  dm.innerHTML=`<button class="btn alt x" id="cl">Tutup</button>${COV[b[0]]?`<img src="${COV[b[0]]}" alt="" style="float:right;width:90px;margin:0 0 8px 12px;border-radius:3px">`:""}<h3>${b[0]}</h3>${bsOf(b)}${seOf(b)}<p><b>${b[1]}</b></p>
- <p class="deal">${p?"RM"+p.v+(p.old?" (harga asal RM"+p.old+")":""):"Hubungi kami untuk harga"}${p&&p.pr?" · "+P[b[4].find(x=>st(x)=="on")].d.split(" (")[0].replace(/^/,"promo: "):""}</p>
+ <p class="deal">${p?"RM"+p.v+(p.old?" <s class=\"ho\">RM"+p.old+"</s>":""):"Hubungi kami untuk harga"}${p&&p.pr?" · "+P[b[4].find(x=>st(x)=="on")].d.split(" (")[0].replace(/^/,"promo: "):""}</p>
  <p style="color:var(--mute)">${b[2]?num(b[2])+(/\D/.test(b[2])?"+":"")+" muka surat":""}</p>
  <p><b>Sinopsis</b><br>${S[b[0]]||"Sinopsis ebook ini akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p>
  ${ps.map(x=>`<img src="${IMG[imgN(x)]||""}" alt="Poster ${P[x].n}">`).join("")}
