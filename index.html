@@ -651,10 +651,10 @@ function syncAd(){document.querySelectorAll("[data-add]").forEach(el=>{const on=
  const c=document.getElementById("cartb");c.hidden=!CART.size;c.innerHTML=ICO_ADD.replace('width="20" height="20"','width="26" height="26"')+"<span class=\"cb\">"+CART.size+"</span>";c.setAttribute("aria-label","Buka troli ("+CART.size+" ebook)");document.querySelectorAll("[data-cart]").forEach(el=>{el.hidden=!CART.size;el.textContent="Lihat troli ("+CART.size+")"})}
 const cartItems=()=>[...CART].map(t=>B.find(b=>b[0]==t)).filter(Boolean);
 const cartMsg=()=>{const it=cartItems(),r=cartCalc(),ak=b=>{const a=b[4].find(i=>st(i)=="on");return a&&r.groups.some(g=>g.id==a)?a:null};
- const gs={};r.groups.forEach(g=>{const bs=it.filter(b=>ak(b)==g.id);if(g.n>1&&(g.full||new Set(bs.map(b=>b[1])).size==1))gs[g.id]=g});
+ const gs={};r.groups.forEach(g=>{const bs=it.filter(b=>ak(b)==g.id);if(g.n>1)gs[g.id]=g});
  const ent=it.filter(b=>!gs[ak(b)]).map(b=>{const p=price(b);return["𝗧𝗔𝗝𝗨𝗞: "+b[0],"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1],"𝗛𝗔𝗥𝗚𝗔 : "+(p?"RM"+pf(p.v):"")]});
  Object.values(gs).forEach(g=>{const bs=it.filter(b=>ak(b)==g.id),hg="𝗛𝗔𝗥𝗚𝗔 : RM"+pf(+g.cost.toFixed(2));
-  ent.push(g.full?["𝗧𝗔𝗝𝗨𝗞: "+P[g.id].n,"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg]:["𝗧𝗔𝗝𝗨𝗞:\n"+bs.map((b,n)=>(n+1)+". "+b[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+bs[0][1],hg])});
+  ent.push(g.full?["𝗧𝗔𝗝𝗨𝗞: "+P[g.id].n,"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg]:["𝗧𝗔𝗝𝗨𝗞:\n"+bs.map((b,n)=>(n+1)+". "+b[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg])});
  const part=r.lines.filter(l=>!gs[l.id]);
  return "Saya nak beli ebook tajuk di bawah\n\n"+(c=>ent.map(e=>(e[0].startsWith("𝗧𝗔𝗝𝗨𝗞:\n")?"":(++c)+". ")+e.join("\n")))(0).join("\n\n")+(part.length?"\n\n"+part.map(l=>"Promo "+l.name+": "+l.n+" ebook RM"+pf(+l.cost.toFixed(2))).join("\n"):"")+(r.miss?"":"\n\n𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total))};
 const TC={};
