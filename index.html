@@ -141,6 +141,12 @@ input[type=search]{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
 @media (prefers-reduced-motion:reduce){.btn.blink::before{animation:none}}
 .pt,.pt:focus,.pt:focus-visible,.pc *:focus,.pc *:focus-visible{outline:none;-webkit-tap-highlight-color:transparent}
 .pt.sel{font-weight:700;-webkit-text-stroke:.5px currentColor}
+.bsec{margin:0;padding:0}.bsec[hidden]{display:none}
+.bsr{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.bc{position:relative;flex:0 0 132px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.bc .bk{all:unset;cursor:pointer;display:block}.bc img,.bc .nc{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;display:grid;place-items:center;background:var(--line);font-size:28px}
+.bc b{display:block;margin-top:8px;font-size:13px;line-height:1.3;color:var(--ink)}.bc small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}.bc .bp{display:block;margin-top:4px;font-weight:700;color:var(--rose);font-size:13px}
+.bc .ad{position:absolute;right:8px;bottom:8px}
 </style>
 </head>
 <body>
@@ -156,6 +162,7 @@ input[type=search]{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
 <nav id="nav" aria-label="Menu"><a href="#home" data-v="home">Home</a><a href="#penulis" data-v="penulis">Penulis</a><a href="#publication" data-v="publication">Publication</a><a href="#promo" data-v="promo">Promo</a><a href="#bundle" data-v="bundle">Bundle</a><a href="#akan-datang" data-v="akan">Akan datang</a></nav>
 <input type="search" id="q" placeholder="Cari tajuk atau penulis" aria-label="Cari tajuk atau penulis">
 <section id="promo"></section>
+<section id="bsec" class="bsec" hidden></section>
 <h2 id="lh"></h2>
 <select class="sel" id="chips" aria-label="Pilih penulis" hidden></select>
 <select class="sel" id="pubs" aria-label="Pilih publication" hidden></select>
@@ -369,7 +376,10 @@ function chips(){const a=[...new Set(B.map(b=>b[1]))].sort((x,y)=>x.localeCompar
  const ps=[...Object.keys(PUBL),OTH].filter(k=>B.some(b=>pubOf(b)==k));
  document.getElementById("pubs").innerHTML=["",...ps].map(x=>`<option value="${x}"${x==pu?" selected":""}>${x||"Semua publication ("+ps.length+")"}${x?" ("+B.filter(b=>pubOf(b)==x).length+")":""}</option>`).join("")}
 const OPN=new Set();
-function list(){const el=document.getElementById("list"),lh=document.getElementById("lh");
+function bestSec(){const s=document.getElementById("bsec");if(!s)return;const L=B.map((b,i)=>[b,i]).filter(x=>BS.has(x[0][0]));
+ if(view!="home"||q||!L.length){s.hidden=true;return}s.hidden=false;
+ s.innerHTML=`<h2>★ Best Seller</h2><p class="none" style="margin:-4px 0 10px">Ebook paling laris. Tekan kad untuk lihat butiran.</p><div class="bsr">`+L.map(([b,i])=>{const p=price(b);return `<div class="bc"><button class="bk" data-b="${i}">${COV[b[0]]?`<img src="${COV[b[0]]}" alt="" loading="lazy">`:`<i class="nc">${b[0][0]}</i>`}<b>${b[0]}</b><small>${b[1]}</small><span class="bp">${p?"RM"+pf(+p.v):"Tanya harga"}</span></button><button class="ad${CART.has(b[0])?" on":""}" data-add="${i}" aria-label="Tambah ke troli">${CART.has(b[0])?ICO_ON:ICO_ADD}</button></div>`}).join("")+`</div>`}
+function list(){bestSec();const el=document.getElementById("list"),lh=document.getElementById("lh");
  if(view=="promo"||view=="bundle"||view=="akan"){el.innerHTML="";lh.hidden=true;return}
  lh.hidden=false;lh.textContent=q?"Hasil carian":"Semua ebook";
  const gk=view=="publication"?pubOf:(b=>b[1]);
