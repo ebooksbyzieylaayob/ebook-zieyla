@@ -53,7 +53,7 @@ h2{font:700 21px Fraunces,Georgia,serif;margin:26px 0 10px}
 .row button.t{all:unset;cursor:pointer;font-weight:600;color:var(--ink);line-height:1.35}
 .row button.t:hover{color:var(--rose)}.row button.t:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row small{display:block;color:var(--mute);font-weight:400}
-.ho{color:var(--mute);font-weight:400;margin-left:4px}.bn{display:block;font-style:normal;font-size:11px;color:var(--gold);font-weight:600}.bun .tiers{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.bun .tr{border:1px solid var(--gold);border-radius:10px;padding:6px 12px;text-align:center}.bun .tr b{display:block;font-size:12px;font-weight:600}.bun .tr span{font-weight:700;font-size:17px}.bun .bl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.bun .bt{display:flex;align-items:center;gap:8px;background:none;border:1px solid #8883;border-radius:10px;padding:4px 10px 4px 4px;color:inherit;font:inherit;font-size:13px;cursor:pointer}.bun .bt img{width:28px;height:38px;object-fit:cover;border-radius:4px}.pr{text-align:right;flex:none;font-weight:700}.pr s{display:block;color:var(--mute);font-weight:400;font-size:13px}.pr em{display:block;font-style:normal;color:var(--rose);font-size:12px}
+.ho{color:var(--mute);font-weight:400;margin-left:4px}.bn{display:block;font-style:normal;font-size:11px;color:var(--gold);font-weight:600}.bun .bp{width:100%;max-width:340px;border-radius:12px;display:block;margin:10px 0;cursor:pointer}.bun .tiers{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.bun .tr{border:1px solid var(--gold);border-radius:10px;padding:6px 12px;text-align:center}.bun .tr b{display:block;font-size:12px;font-weight:600}.bun .tr span{font-weight:700;font-size:17px}.bun .bl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.bun .bt{display:flex;align-items:center;gap:8px;background:none;border:1px solid #8883;border-radius:10px;padding:4px 10px 4px 4px;color:inherit;font:inherit;font-size:13px;cursor:pointer}.bun .bt img{width:28px;height:38px;object-fit:cover;border-radius:4px}.pr{text-align:right;flex:none;font-weight:700}.pr s{display:block;color:var(--mute);font-weight:400;font-size:13px}.pr em{display:block;font-style:normal;color:var(--rose);font-size:12px}
 .pr.p{color:var(--rose)}
 .none{color:var(--mute);padding:24px 0}
 footer{padding:30px 0 40px;color:var(--mute);font-size:14px}
@@ -241,9 +241,9 @@ p82:{n:"Aulia Iman: Promo Ebook Disember 2026",e:"2026-12-31",d:"RM13 sebuah (RM
 p83:{n:"Kombo Sugar Affairs",s:"2026-12-11",e:"2026-12-21",d:"Single RM16 (asal RM18) · Kombo RM28",pp:16},
 p84:{n:"AQ Cynderella: Ebook Baharu",d:"Single RM18 · Kombo RM30 · Trio RM45"},
 p85:{n:"Kombo Cinta (DheyaWang & Miss Awan)",d:"RM14 / RM15 · Kombo RM28"},
-p86:{n:"AQ Cynderella: Single RM18 · Duo RM33",d:"Single RM18 · Duo RM33 (8 tajuk)"},
-p87:{n:"AQ Cynderella: Single RM16 · Duo RM30",d:"Single RM16 · Duo RM30 (10 tajuk)"},
-p88:{n:"AQ Cynderella: Harraz Series (Best Seller)",d:"Single RM16 · Duo RM30 (4 tajuk)"},
+p86:{n:"AQ Cynderella: Single RM18 · Duo RM33",d:"Single RM18 · Duo RM33 (8 tajuk)",h:1},
+p87:{n:"AQ Cynderella: Single RM16 · Duo RM30",d:"Single RM16 · Duo RM30 (10 tajuk)",h:1},
+p88:{n:"AQ Cynderella: Harraz Series (Best Seller)",d:"Single RM16 · Duo RM30 (4 tajuk)",h:1},
 p89:{n:"AQ Cynderella: Siri The Ei (Adik · Abang · Sepupu)",d:"RM18 sebuah · Terikat Dalam Diam (spin-off Amara) RM8"}};
 const B=[
 ["Mejar Aryan Ryzal","Farisha Imani","693",19,["p1","p2"]],
@@ -308,7 +308,7 @@ const st=id=>{const p=P[id];return p.s&&td<p.s?"soon":p.e&&td>p.e?"end":"on"};
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const posterUrl=x=>[imgN(x),...(P[x].x||[])].map(k=>IMG[k]).filter(v=>v&&v.startsWith("p/")).map(v=>"https://ebookszieylaayob.pages.dev/"+v).join("\n");
 const dl=d=>d.replace(/\s*\(harga asal (RM[\d.]+)\)/g,' <s class="ho">$1</s>');
-const wp=x=>`Salam, saya nak tempah promo “${P[x].n}” (${P[x].d}).`+(posterUrl(x)?`\n\nPoster promo:\n${posterUrl(x)}`:"");
+const wp=x=>P[x].h?`Salam, saya nak beli bundle “${P[x].n}” (${P[x].d}).`:`Salam, saya nak tempah promo “${P[x].n}” (${P[x].d}).`+(posterUrl(x)?`\n\nPoster promo:\n${posterUrl(x)}`:"");
 const num=n=>String(n).replace(/\D/g,"");
 const imgN=id=>+id.slice(1);
 const hue=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0),0)*7%100+320;
@@ -333,14 +333,14 @@ const pubOf=b=>Object.keys(PUBL).find(k=>PUBL[k](b))||OTH;
 document.addEventListener("DOMContentLoaded",()=>{if(!BUN.length){const a=document.querySelector('#nav a[data-v="bundle"]');a&&a.remove()}});
 let view="home",au="",pu="",q="";
 const T0={home:"",penulis:"Semua ebook",publication:"Semua ebook",promo:"",bundle:""};
-const BUN=[];/* {a:"Nama set/penulis",t:["Tajuk"...],r:[[bil,harga]...]}  bil=1 harga single */
+const BUN=[{"a":"AQ Cynderella · Set RM16","x":"p87","t":["Rose Merah Di Kem 43","Harith Alastair Perampas Cinta","#Haniyssa","Isteri Sementara Encik Pilot","Cinta Yang Satu","Makmum Terbaikmu","Makmum Terbaikmu 2","Cerita Langit Cinta","Duda Itu Takdir Aku","Instantly Love Lecturer"],"r":[[1,16],[2,30]]},{"a":"AQ Cynderella · Set RM18","x":"p86","t":["Elhan: Antara Dua Jiwa","Kontrak Zuriat Cinta","Perempuan Itu Mawar Darissa","Perempuan Itu Shazana Edrose","Diari Cinta Luna","Terputus Tasbih Rindu","Mencintai Yang Terluka","Gadis Dan Bunga"],"r":[[1,18],[2,33]]},{"a":"AQ Cynderella · Harraz Series","x":"p88","t":["Pemegang Hati Harraz Qifly","Panahan Cinta Bayu Adrian","Cinta Rahsia Dain Zulfan","Pemegang Hati Harraz Qifly 2"],"r":[[1,16],[2,30]]}];/* {a:"Nama set/penulis",t:["Tajuk"...],r:[[bil,harga]...]}  bil=1 harga single */
 const bnOf=b=>{const g=BUN.find(x=>x.t.includes(b[0]));return g?`<em class="bn">Bundle ${g.r.filter(y=>y[0]>1).map(y=>"×"+y[0]+" RM"+y[1]).join(" · ")}</em>`:""};
 const rm=v=>"RM"+(+v%1?(+v).toFixed(2):v);
 function bundles(){const q2=q.toLowerCase();const G=BUN.filter(g=>!q2||(g.a+" "+g.t.join(" ")).toLowerCase().includes(q2));
  document.getElementById("promo").innerHTML="<h2>Bundle ebook</h2><p class=\"none\" style=\"margin-top:-4px\">Harga biasa. Beli lebih, lebih jimat.</p>"+(G.length?G.map(g=>{const tiers=g.r.map(y=>`<div class="tr"><b>${y[0]==1?"Beli 1":"Beli "+y[0]}</b><span>${rm(y[1])}</span></div>`).join("");
  const msg=`Salam, saya berminat dengan bundle ${g.a}. Boleh saya tahu pilihan ebook dan harga bundle?`;
- return `<section class="au bun"><h3>${g.a}</h3><div class="tiers">${tiers}</div><div class="bl">${g.t.map(t=>{const i=B.findIndex(b=>b[0]==t);return `<button class="bt" data-b="${i}">${COV[t]?`<img src="${COV[t]}" alt="">`:""}<span>${t}</span></button>`}).join("")}</div><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">Beli di WhatsApp</a></section>`}).join(""):"<p class=\"none\">Tiada bundle ditemui.</p>")}
-function promos(){if(view=="bundle"){bundles();return}if(view=="penulis"||view=="publication"){document.getElementById("promo").innerHTML="";return}const q2=q.toLowerCase();let ids=Object.keys(P).filter(i=>st(i)!="end").sort((a,b)=>dd(a)-dd(b));
+ return `<section class="au bun"><h3>${g.a}</h3>${g.x&&IMG[imgN(g.x)]?`<img class="bp" src="${IMG[imgN(g.x)]}" alt="Poster ${g.a}" data-p="${g.x}">`:""}<div class="tiers">${tiers}</div><div class="bl">${g.t.map(t=>{const i=B.findIndex(b=>b[0]==t);return `<button class="bt" data-b="${i}">${COV[t]?`<img src="${COV[t]}" alt="">`:""}<span>${t}</span></button>`}).join("")}</div><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">Beli di WhatsApp</a></section>`}).join(""):"<p class=\"none\">Tiada bundle ditemui.</p>")}
+function promos(){if(view=="bundle"){bundles();return}if(view=="penulis"||view=="publication"){document.getElementById("promo").innerHTML="";return}const q2=q.toLowerCase();let ids=Object.keys(P).filter(i=>st(i)!="end"&&!P[i].h).sort((a,b)=>dd(a)-dd(b));
  if(view=="bundle")ids=ids.filter(isBundle);if(view=="akan")ids=ids.filter(i=>st(i)=="soon");
  if(q2)ids=ids.filter(i=>(P[i].n+" "+B.filter(b=>b[4].includes(i)).map(b=>b[0]+" "+b[1]).join(" ")).toLowerCase().includes(q2));
  const N=ids.length,grid=view!="home"||q2,sh=grid?ids:ids.slice(0,6);
@@ -538,7 +538,7 @@ document.getElementById("q").oninput=e=>{q=e.target.value;promos();list()};
 if(CHANNEL)document.getElementById("ch").innerHTML=`<a class="btn alt" href="${CHANNEL}" target="_blank" rel="noopener">Ikuti Saluran WhatsApp untuk info promo</a>`;
 document.getElementById("chips").onchange=e=>{au=e.target.value;list()};
 document.getElementById("pubs").onchange=e=>{pu=e.target.value;list()};
-document.getElementById("fan").innerHTML=Object.keys(P).filter(i=>st(i)=="on"&&IMG[imgN(i)]).slice(0,3).map(i=>`<img src="${IMG[imgN(i)]}" alt="">`).join("");
+document.getElementById("fan").innerHTML=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).slice(0,3).map(i=>`<img src="${IMG[imgN(i)]}" alt="">`).join("");
 window.addEventListener("hashchange",render);
 chips();window._f=1;render();
 </script>
