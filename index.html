@@ -425,7 +425,7 @@ Object.entries(SY).forEach(([t,v])=>{const b=B.find(b=>b[0]==t);if(b){if(!b[3])b
 const A2K="a2h_closed",a2=document.getElementById("a2h"),UA=navigator.userAgent,IOS=/iphone|ipad|ipod/i.test(UA),MOB=/android|iphone|ipad|ipod/i.test(UA);
 let a2d=0;try{a2d=localStorage.getItem(A2K)?1:0}catch(e){}
 let a2s=false;try{a2s=matchMedia("(display-mode: standalone)").matches||!!navigator.standalone}catch(e){}
-document.getElementById("a2t").textContent=IOS?"Buka di Safari, tekan butang Kongsi, kemudian pilih “Tambah ke Skrin Utama”.":"Tekan menu ⋮ di Chrome, kemudian pilih “Tambah ke skrin utama”.";
+document.getElementById("a2t").textContent=IOS?(/crios/i.test(UA)?"Di Chrome, tekan butang Kongsi di sebelah kanan bar alamat, kemudian pilih “Tambah ke Skrin Utama”.":"Di Safari, tekan butang Kongsi, kemudian pilih “Tambah ke Skrin Utama”."):"Di Chrome, tekan menu ⋮, kemudian pilih “Tambah ke skrin utama”.";
 document.getElementById("a2c").onclick=()=>{a2d=1;a2.hidden=true;try{localStorage.setItem(A2K,"1")}catch(e){}};
 function syn(x){const sp=document.getElementById("sp"),sy=document.getElementById("sy");
  if(sp.hidden){sp.innerHTML=B.filter(b=>b[4].includes(x)).map(b=>`<h4>${b[0]}</h4><p>${S[b[0]]||"Sinopsis akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p>`).join("");sp.hidden=false;sy.textContent="Sembunyi sinopsis";sp.scrollIntoView({block:"nearest",behavior:"smooth"})}
