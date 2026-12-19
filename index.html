@@ -140,6 +140,7 @@ input[type=search]{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
 @keyframes ln{to{--a:360deg}}
 @media (prefers-reduced-motion:reduce){.btn.blink::before{animation:none}}
 .pt,.pt:focus,.pt:focus-visible,.pc *:focus,.pc *:focus-visible{outline:none;-webkit-tap-highlight-color:transparent}
+.pt.sel{font-weight:700;-webkit-text-stroke:.5px currentColor}
 </style>
 </head>
 <body>
@@ -637,7 +638,7 @@ document.addEventListener("click",e=>{const t=e.target;
  const rmv=t.closest&&t.closest("[data-rm]");if(rmv){CART.delete(decodeURIComponent(rmv.dataset.rm));saveCart();syncAd();openCart();return}
  if(t.id=="cclr"){CART.clear();saveCart();syncAd();dlg.close();return}
  const pp=t.closest&&t.closest("[data-pp]");if(pp){const x=pp.dataset.pp;return showPoster(x,IMG[imgN(x)],"Poster "+P[x].n)}
- const pt=t.closest&&t.closest('[data-pt]');if(pt)return openPS(pt.dataset.pt);
+ const pt=t.closest&&t.closest('[data-pt]');if(pt){document.querySelectorAll('.pt.sel').forEach(e=>e.classList.remove('sel'));document.querySelectorAll('.pt[data-pt="'+pt.dataset.pt+'"]').forEach(e=>e.classList.add('sel'));return openPS(pt.dataset.pt)}
  if(t.dataset.b)return openB(+t.dataset.b);
  const ta=t.closest("[data-a]");if(ta){const k=decodeURIComponent(ta.dataset.a);OPN.has(k)?OPN.delete(k):OPN.add(k);const y=ta.getBoundingClientRect().top;list();const n=[...document.querySelectorAll("[data-a]")].find(x=>x.dataset.a==ta.dataset.a);if(n)window.scrollBy(0,n.getBoundingClientRect().top-y);return}
  const tb=t.closest("[data-b]");if(tb)return openB(+tb.dataset.b);
