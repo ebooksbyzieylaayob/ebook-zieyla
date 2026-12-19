@@ -105,6 +105,8 @@ h2{font-size:32px;font-weight:600;margin:40px 0 14px}h2::after{background:var(--
 .cv{width:44px;height:62px;border-radius:2px 4px 4px 2px;background:#160b11;color:#d4b06a;font:700 28px "Cormorant Garamond",Georgia,serif;box-shadow:inset 3px 0 0 #d4b06a44,0 4px 10px #0003}
 .pr{color:var(--ink)}.pr em{color:var(--gold);font-weight:600}
 .pr[data-pp]{cursor:pointer}
+.bs{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:20px;background:linear-gradient(135deg,#e6c36a,#b88a2e);color:#2a0d1a;font:700 11px/1.6 Inter,Arial,sans-serif;letter-spacing:.3px;vertical-align:middle;white-space:nowrap}
+h3+.bs{margin:0 0 6px}
 .pr em.bf{color:var(--rose);font-weight:700;margin-top:2px}
 dialog{border-radius:4px;border:1px solid var(--gold)}.m h3{font-size:30px}.m img{border-radius:2px}
 .fab{background:#160b11;color:#d4b06a;border:1px solid #d4b06a77;border-radius:2px;box-shadow:0 8px 22px #0007}
@@ -304,6 +306,8 @@ const num=n=>String(n).replace(/\D/g,"");
 const imgN=id=>+id.slice(1);
 const hue=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0),0)*7%100+320;
 const rib=id=>{const p=P[id];if(st(id)=="soon")return"Akan datang";if(p.e){const d=Math.ceil((new Date(p.e+"T23:59:59")-T)/864e5);if(d<=3)return"Tinggal "+d+" hari"}return"Promo"};
+const BS=new Set(["Berakad Tapi Tak Cinta", "Ratumu Tak Sempurna", "Suami Terpaksa Rela", "Married Mr. Charming", "Dua Hati Satu Takdir", "Salju Di Hatiku", "My Next Husband", "Kau Pergi Kerana Dia", "Taat Seorang Kekasih", "Bukan Meratapi Takdir", "Bukan Aku Yang Berdosa"]);
+const bsOf=b=>BS.has(b[0])?`<span class="bs">★ Best Seller</span>`:"";
 const ppOf=b=>{const a=b[4].find(i=>st(i)=="on"&&IMG[imgN(i)]);return a?` data-pp="${a}" title="Tekan untuk lihat poster promo"`:""};
 const bfOf=b=>{const a=b[4].find(i=>st(i)=="on"&&P[i].bf);return a?`<em class="bf">${P[a].bf}</em>`:""};
 const price=b=>{const a=b[4].find(i=>st(i)=="on");
@@ -337,7 +341,7 @@ function list(){const el=document.getElementById("list"),lh=document.getElementB
  const g={};f.forEach(b=>(g[gk(b)]??=[]).push(b));
  const ord=(x,y)=>x[0]==OTH?1:y[0]==OTH?-1:x[0].localeCompare(y[0]);
  el.innerHTML=f.length?Object.entries(g).sort(ord).map(([a,bs])=>`<section class="au"><h3>${a}</h3>${bs.map(b=>{const p=price(b),i=B.indexOf(b);
- return `<div class="row"><i class="cv" style="--h:${hue(b[0])}${COV[b[0]]?`;background:url(${COV[b[0]]}) center/cover;font-size:0`:""}">${b[0][0]}</i><button class="t" data-b="${i}">${b[0]}<small>${view!="penulis"?b[1]+" · ":""}${b[2]?num(b[2])+(/\D/.test(b[2])?"+ ":" ")+"muka surat":"Muka surat belum dinyatakan"}</small></button>
+ return `<div class="row"><i class="cv" style="--h:${hue(b[0])}${COV[b[0]]?`;background:url(${COV[b[0]]}) center/cover;font-size:0`:""}">${b[0][0]}</i><button class="t" data-b="${i}">${b[0]}${bsOf(b)}<small>${view!="penulis"?b[1]+" · ":""}${b[2]?num(b[2])+(/\D/.test(b[2])?"+ ":" ")+"muka surat":"Muka surat belum dinyatakan"}</small></button>
  <div class="pr ${p&&p.pr?"p":""}"${ppOf(b)}>${p?(p.old?`<s>RM${+p.old%1?(+p.old).toFixed(2):p.old}</s>`:"")+"RM"+(+p.v%1?(+p.v).toFixed(2):p.v)+(p.pr?"<em>Promo</em>":""):"<small>Tanya harga</small>"}${bfOf(b)}</div></div>`}).join("")}</section>`).join(""):`<p class="none">Tiada ebook dijumpai. Cuba kata kunci lain.</p>`}
 function render(){const v=(location.hash||"#home").slice(1);view=v=="akan-datang"?"akan":["home","penulis","publication","promo"].includes(v)?v:"home";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==view));
@@ -486,7 +490,7 @@ function syn(x){const sp=document.getElementById("sp"),sy=document.getElementByI
  else{sp.hidden=true;sy.textContent="Baca sinopsis"}}
 const dlg=document.getElementById("dlg"),dm=document.getElementById("dm");
 function openB(i){const b=B[i],p=price(b),ps=b[4].filter(x=>st(x)!="end");
- dm.innerHTML=`<button class="btn alt x" id="cl">Tutup</button>${COV[b[0]]?`<img src="${COV[b[0]]}" alt="" style="float:right;width:90px;margin:0 0 8px 12px;border-radius:3px">`:""}<h3>${b[0]}</h3><p><b>${b[1]}</b></p>
+ dm.innerHTML=`<button class="btn alt x" id="cl">Tutup</button>${COV[b[0]]?`<img src="${COV[b[0]]}" alt="" style="float:right;width:90px;margin:0 0 8px 12px;border-radius:3px">`:""}<h3>${b[0]}</h3>${bsOf(b)}<p><b>${b[1]}</b></p>
  <p class="deal">${p?"RM"+p.v+(p.old?" (harga asal RM"+p.old+")":""):"Hubungi kami untuk harga"}${p&&p.pr?" · "+P[b[4].find(x=>st(x)=="on")].d.split(" (")[0].replace(/^/,"promo: "):""}</p>
  <p style="color:var(--mute)">${b[2]?num(b[2])+(/\D/.test(b[2])?"+":"")+" muka surat":""}</p>
  <p><b>Sinopsis</b><br>${S[b[0]]||"Sinopsis ebook ini akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p>
