@@ -776,7 +776,7 @@ const cartMsg=(cu)=>{const it=cartItems(),r=cartCalc(),ak=b=>{const a=gk(b);retu
  Object.values(gs).forEach(g=>{const bs=it.filter(b=>ak(b)==g.id),hg="𝗛𝗔𝗥𝗚𝗔 : RM"+pf(+g.cost.toFixed(2))+(g.tip?" ("+g.tip+")":"");
   ent.push(g.full?["𝗧𝗔𝗝𝗨𝗞: "+nm(g.id),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)]:["𝗧𝗔𝗝𝗨𝗞:\n"+bs.map(b=>"• "+b[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)])});
  const part=r.lines.filter(l=>!gs[l.id]);
- return "Saya nak beli ebook tajuk di bawah\n\n"+ent.map((e,n)=>(n+1)+". "+e.join("\n")).join("\n\n")+(part.length?"\n\n"+part.map(l=>(isBn(l.id)?"Bundle ":"Promo ")+l.name+": "+l.n+" ebook RM"+pf(+l.cost.toFixed(2))+(l.tip?" ("+l.tip+")":"")).join("\n"):"")+(r.miss?"":"\n\n𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total))+(cu&&(cu.n||cu.p||cu.e)?"\n\n"+["𝗡𝗔𝗠𝗔 : "+cu.n].concat(cu.p?["𝗡𝗢. 𝗧𝗘𝗟𝗘𝗙𝗢𝗡 : "+cu.p]:[]).concat(cu.e?["𝗘𝗠𝗘𝗟 : "+cu.e]:[]).join("\n"):"")};
+ return ("𝗢𝗥𝗗𝗘𝗥 𝗙𝗢𝗥𝗠\n\n𝗗𝗦 : Zieyla Ayob\n\n𝗡𝗔𝗠𝗔 : "+(cu?cu.n:"")+"\n𝗧𝗘𝗟𝗘𝗙𝗢𝗡 / 𝗘𝗠𝗔𝗜𝗟 : "+(cu?[cu.p,cu.e].filter(Boolean).join(" / "):"")+"\n\n")+ent.map((e,n)=>(n+1)+". "+e.join("\n")).join("\n\n")+(part.length?"\n\n"+part.map(l=>(isBn(l.id)?"Bundle ":"Promo ")+l.name+": "+l.n+" ebook RM"+pf(+l.cost.toFixed(2))+(l.tip?" ("+l.tip+")":"")).join("\n"):"")+(r.miss?"":"\n\n𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total));};
 const TC={},FR={};
 const tiers=id=>{if(TC[id])return TC[id];if(isBn(id)){const o={};BUN[+id.slice(2)].r.forEach(y=>o[y[0]]=y[1]);return TC[id]=o}const p=P[id],t={};
  if(["p40","p41","p68","p85"].includes(id))return TC[id]={};
