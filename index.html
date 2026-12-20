@@ -785,7 +785,7 @@ const cartMsg=(cu)=>{const it=cartItems(),r=cartCalc(),ak=b=>{const a=gk(b);retu
 const TC={},FR={};
 const tiers=id=>{if(TC[id])return TC[id];if(isBn(id)){const o={};BUN[+id.slice(2)].r.forEach(y=>o[y[0]]=y[1]);return TC[id]=o}const p=P[id],t={};
  if(["p40","p41","p68","p85"].includes(id))return TC[id]={};
- {const fm=((p.d||"").replace(/\s*\([^)]*\)/g,"")).match(/beli\s*(\d+)\s*percuma\s*(\d+)/i);if(fm)FR[id]=[+fm[1],+fm[2]]}
+ {const fm=((p.d||"").replace(/\s*\([^)]*\)/g,"")).match(/beli\s*(\d+)\s*percuma\s*(\d+)/i)||(p.bf||"").match(/beli\s*(\d+)\s*percuma\s*(\d+)/i);if(fm)FR[id]=[+fm[1],+fm[2]]}
  (p.d||"").replace(/\s*\([^)]*\)/g,"").split(/\s*·\s*/).forEach(s=>{
   if(/percuma|free|foc|ke atas|diskaun|preorder|ezine|\+|\//i.test(s))return;
   const rm=s.match(/RM\s?(\d+(?:\.\d+)?)/);if(!rm)return;const pr=+rm[1];let q=0,m;
@@ -806,7 +806,7 @@ function cartCalc(){const it=cartItems(),g={},lines=[],groups=[];let total=0,mis
   for(let i=1;i<=n;i++){c[i]=Infinity;how[i]=[];
    for(const q of Object.keys(t).map(Number)){if(q<=i&&c[i-q]+t[q]<c[i]){c[i]=c[i-q]+t[q];how[i]=[...how[i-q],q]}}
    if(unit!=null&&c[i-1]+unit<c[i]){c[i]=c[i-1]+unit;how[i]=[...how[i-1],1]}}
-  const fz=!isBn(k)&&P[k].fz;let cost=isFinite(c[n])?c[n]:single;if(fz&&n>fz&&isFinite(c[n-1]))cost=c[n-1];const tip=fz&&n>=fz?(n>fz?"termasuk 1 ebook FREE":"layak 1 ebook FREE, pilih 1 tajuk lagi"):"";total+=Math.min(cost,single);groups.push({id:k,n,cost:Math.min(cost,single),full:n==memN(k),tip});
+  const fz=!isBn(k)&&P[k].fz;let cost=isFinite(c[n])?c[n]:single;if(FR[k]&&!Object.keys(tiers(k)).length&&known.length==n){const fc=Math.floor(n/(FR[k][0]+FR[k][1]))*FR[k][1];cost=single-known.slice().sort((x,y)=>x-y).slice(0,fc).reduce((s,v)=>s+v,0)}if(fz&&n>fz&&isFinite(c[n-1]))cost=c[n-1];const tip=fz&&n>=fz?(n>fz?"termasuk 1 ebook FREE":"layak 1 ebook FREE, pilih 1 tajuk lagi"):"";total+=Math.min(cost,single);groups.push({id:k,n,cost:Math.min(cost,single),full:n==memN(k),tip});
   if(n>1&&(cost<single||tip))lines.push({id:k,n,cost,save:Math.max(0,single-cost),name:nm(k),full:n==memN(k),tip,how:how[n].filter(q=>q>1)})});
  return{lines,groups,total:+total.toFixed(2),miss}}
 function openCart(){OFN=null;const it=cartItems();
