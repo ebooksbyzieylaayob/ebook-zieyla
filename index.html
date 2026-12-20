@@ -760,7 +760,7 @@ if(CHANNEL)document.getElementById("ch").innerHTML=`<a class="btn alt" href="${C
 document.getElementById("pn").innerHTML=pushBox();pushRefresh();
 document.getElementById("chips").onchange=e=>{au=e.target.value;list()};
 document.getElementById("pubs").onchange=e=>{pu=e.target.value;list()};
-document.getElementById("fan").innerHTML=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).slice(0,3).map(i=>`<img src="${IMG[imgN(i)]}" alt="">`).join("");
+(()=>{const fan=document.getElementById("fan"),ps=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).slice(0,9).map(i=>IMG[imgN(i)]),n=Math.floor(ps.length/3);if(!n)return;let k=0;const draw=()=>{fan.innerHTML=ps.slice(k*3,k*3+3).map(s=>`<img src="${s}" alt="">`).join("")};draw();if(n<2||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;fan.style.transition="opacity .7s ease";setInterval(()=>{if(document.hidden)return;fan.style.opacity=0;setTimeout(()=>{k=(k+1)%n;draw();fan.style.opacity=1},750)},4500)})();
 window.addEventListener("hashchange",render);
 try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{try{const u=new URL(e.data&&e.data.url,location.origin);if(u.origin==location.origin){const x=u.hash||"#promo";if(location.hash!=x)location.hash=x;else render()}}catch(_){}})}catch(_){}
 let CART=new Set;try{CART=new Set(JSON.parse(localStorage.getItem("cart")||"[]").filter(t=>B.some(b=>b[0]==t)))}catch(e){}
