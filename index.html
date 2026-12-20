@@ -684,14 +684,18 @@ function syn(x){const sp=document.getElementById("sp"),sy=document.getElementByI
  if(sp.hidden){sp.innerHTML=B.filter(b=>b[4].includes(x)).map(b=>`<h4>${b[0]}</h4><p>${S[b[0]]||"Sinopsis akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p>`).join("");sp.hidden=false;sy.textContent="Sembunyi sinopsis";sp.scrollIntoView({block:"nearest",behavior:"smooth"})}
  else{sp.hidden=true;sy.textContent="Baca sinopsis"}}
 const dlg=document.getElementById("dlg"),dm=document.getElementById("dm");
+const SLG=(()=>{const sl=t=>t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," dan ").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"ebook",u=new Set,m=[];B.forEach(b=>{let s=sl(b[0]),n=s,i=2;while(u.has(n))n=s+"-"+i++;u.add(n);m.push(n)});return m})();
 function openB(i){const b=B[i],p=price(b),ps=b[4].filter(x=>st(x)!="end");
  dm.innerHTML=`<button class="btn alt x" id="cl">Tutup</button>${COV[b[0]]?`<img src="${COV[b[0]]}" alt="" style="float:right;width:90px;margin:0 0 8px 12px;border-radius:3px">`:""}<h3>${b[0]}</h3>${bsOf(b)}${seOf(b)}<p><b>${b[1]}</b></p>
  <p class="deal">${p?"RM"+p.v+(p.old?" <s class=\"ho\">RM"+p.old+"</s>":""):"Hubungi kami untuk harga"}${p&&p.pr?" · "+P[b[4].find(x=>st(x)=="on")].d.split(" (")[0].replace(/^/,"promo: "):""}</p>
  <p style="color:var(--mute)">${b[2]?num(b[2])+(/\D/.test(b[2])?"+":"")+" muka surat":""}</p>
  <p><b>Sinopsis</b><br>${S[b[0]]||"Sinopsis ebook ini akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p>
  ${ps.map(x=>`<img src="${IMG[imgN(x)]||""}" alt="Poster ${P[x].n}">`).join("")}
- <button class="btn alt" data-add="${i}" style="margin-bottom:8px">Tambah ke troli</button> <button class="btn alt" data-cart hidden style="margin-bottom:8px"></button> <a class="btn" href="${wa(ofm(b[0],b[1],ps.length?`Promo: ${P[ps[0]].n}\n${posterUrl(ps[0])}`:"",(pr=>pr?"RM"+pr.v:"")(price(b))))}" target="_blank" rel="noopener">Beli di WhatsApp</a>`;
+ <button class="btn alt" data-add="${i}" style="margin-bottom:8px">Tambah ke troli</button> <button class="btn alt" data-cart hidden style="margin-bottom:8px"></button> <button class="btn alt" data-copy="${i}" style="margin-bottom:8px">🔗 Salin pautan</button> <a class="btn" href="${wa(ofm(b[0],b[1],ps.length?`Promo: ${P[ps[0]].n}\n${posterUrl(ps[0])}`:"",(pr=>pr?"RM"+pr.v:"")(price(b))))}" target="_blank" rel="noopener">Beli di WhatsApp</a>`;
  dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close();syncAd()}
+dm.addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(!c)return;const u=location.origin+"/ebook/"+SLG[+c.dataset.copy]+"/",ok=()=>{c.textContent="✅ Pautan disalin";setTimeout(()=>{c.textContent="🔗 Salin pautan"},2200)};
+ const fb=()=>{const x=document.createElement("textarea");x.value=u;x.style.cssText="position:fixed;opacity:0";dm.appendChild(x);x.select();try{document.execCommand("copy");ok()}catch(_){prompt("Salin pautan ini:",u)}x.remove()};
+ try{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u).then(ok,fb):fb()}catch(_){fb()}});
 const bnKey=b=>{const j=BUN.findIndex(g=>g.r.length&&g.t.includes(b[0]));return j<0?null:"bn"+j};
 const isBn=k=>/^bn\d+$/.test(k),nm=k=>isBn(k)?BUN[+k.slice(2)].a:P[k].n,memN=k=>isBn(k)?BUN[+k.slice(2)].t.length:B.filter(b=>b[4].includes(k)).length;
 const gk=b=>{const a=b[4].find(i=>st(i)=="on");if(a&&(Object.keys(tiers(a)).length||FR[a]))return a;return bnKey(b)};
