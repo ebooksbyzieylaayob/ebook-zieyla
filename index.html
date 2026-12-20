@@ -803,7 +803,7 @@ function openCart(){const it=cartItems();
  else{const pr=it.map(price);const R=cartCalc(),miss=R.miss;
  dm.innerHTML='<button class="btn alt x" id="cl">Tutup</button><h3>Troli ('+it.length+' ebook)</h3>'+it.map((b,n)=>`<div class="ci">${COV[b[0]]?`<img src="${COV[b[0]]}" alt="">`:"<i></i>"}<div><b>${b[0]}</b><small>${b[1]}</small><small>${pr[n]?"RM"+pf(pr[n].v):"Tanya harga"}</small></div><button class="rm" data-rm="${encodeURIComponent(b[0])}" aria-label="Buang">×</button></div>`).join("")+`${R.lines.map(l=>`<p class="cnote" style="color:var(--rose)">${l.name}: ${l.n} ebook = RM${pf(+l.cost.toFixed(2))} (jimat RM${pf(+l.save.toFixed(2))})${l.tip?" · 🎁 "+l.tip:""}</p>`).join("")}<p class="ctot">Jumlah: RM${pf(R.total)}${miss?" + ebook tanpa harga":""}</p><div style="display:flex;flex-direction:column;gap:6px;margin-top:-4px"><a class="btn" href="${wa(cartMsg())}" target="_blank" rel="noopener">Hantar ke WhatsApp</a><button class="btn alt" id="cclr">Kosongkan troli</button></div>`}
  if(!dlg.open)dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close()}
-chips();window._f=1;render();syncAd();
+chips();window._f=1;render();syncAd();if((location.hash||"")=="#troli"){history.replaceState(null,"","#home");try{openCart()}catch(e){}}
 </script>
 </body>
 </html>
