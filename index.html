@@ -830,6 +830,21 @@ let RET="";function cartSyn(tt){const b=B.find(x=>x[0]==tt);if(!b)return;const p
 dm.addEventListener("click",e=>{const c=e.target.closest("[data-cs]");if(c)cartSyn(decodeURIComponent(c.dataset.cs))});
 dm.addEventListener("keydown",e=>{if(e.key=="Enter"){const c=e.target.closest&&e.target.closest("[data-cs]");if(c)cartSyn(decodeURIComponent(c.dataset.cs))}});
 dlg.addEventListener("close",()=>{RET="";OFN=null});if((location.hash||"")=="#troli"){try{RET=sessionStorage.getItem("ret")||"";sessionStorage.removeItem("ret")}catch(e){}history.replaceState(null,"","#home");try{openCart()}catch(e){}}
+
+const SMS=["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+function stTamat(e){if(!e)return"";const td=new Date(Date.now()+8*36e5).toISOString().slice(0,10);if(e==td)return"Tamat HARI INI";const p=e.split("-");return"Tamat "+(+p[2])+" "+SMS[p[1]-1]+" "+p[0]}
+function stLines(id){return(P[id].d||"").replace(/\s*\(harga asal (RM[\d.]+)\)/g," (asal $1)").split(/\s*·\s*/).filter(Boolean).map(x=>"✨ "+x).join("\n")}
+function stStatus(id){const t=stTamat(P[id].e);return"📚 "+P[id].n+"\n"+stLines(id)+(t?"\n⏰ "+t+"!":"")+"\n\nLihat sinopsis 👉 "+"https://ebookszieylaayob.pages.dev"+"/promo/"+id+"/"}
+function stChannel(id){const t=stTamat(P[id].e);let o="📣 *PROMO: "+P[id].n.toUpperCase()+"*\n\n"+stLines(id)+(t?"\n⏰ "+t+"!":"")+"\n\n📖 *Senarai ebook*";B.forEach((b,i)=>{if(b[4].includes(id))o+="\n\n• "+b[0]+" – "+b[1]+(S[b[0]]?"\n📖 Baca sinopsis: "+"https://ebookszieylaayob.pages.dev"+"/ebook/"+SLG[i]+"/":"")});return o+"\n\nLihat poster dan semua ebook 👉 "+"https://ebookszieylaayob.pages.dev"+"/promo/"+id+"/\n\nTempah di WhatsApp 👉 https://wa.me/60186686199"}
+function openStatus(){const ids=Object.keys(P).filter(i=>!P[i].h&&st(i)=="on").sort((a,b)=>((P[a].e||"9")<(P[b].e||"9")?-1:(P[a].e||"9")>(P[b].e||"9")?1:+a.slice(1)-+b.slice(1)));
+ dm.innerHTML=`<div class="ch2"><span></span><button class="cx" id="cl" aria-label="Tutup">✕</button></div><h3>Hantar ke Status / Channel</h3><input type="search" id="sq" placeholder="Cari nama promo" style="margin-bottom:8px"><div id="sl">${ids.map(i=>`<div class="sli" data-n="${P[i].n.toLowerCase().replace(/"/g,"")}" style="border-top:1px solid var(--line);padding:10px 0"><b>${P[i].n}</b><div style="color:var(--mute);font-size:13px">${stTamat(P[i].e)||"Tiada tarikh tamat"}</div><div class="rw" style="margin-top:8px"><button class="btn alt" data-ss="${i}">Hantar Status</button><button class="btn alt" data-sc="${i}">Hantar Channel</button></div></div>`).join("")}</div>`;
+ dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close();
+ document.getElementById("sq").oninput=e=>{const v=e.target.value.trim().toLowerCase();document.querySelectorAll(".sli").forEach(x=>x.hidden=!!v&&x.dataset.n.indexOf(v)<0)}}
+dm.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-ss],[data-sc]");if(!b)return;const tx=b.dataset.ss?stStatus(b.dataset.ss):stChannel(b.dataset.sc),l=b.textContent;
+ try{if(navigator.share){await navigator.share({text:tx});return}}catch(x){if(x&&x.name=="AbortError")return}
+ try{await navigator.clipboard.writeText(tx);b.textContent="✅ Disalin"}catch(x){const a=document.createElement("textarea");a.value=tx;a.style.cssText="position:fixed;opacity:0";dm.appendChild(a);a.select();try{document.execCommand("copy");b.textContent="✅ Disalin"}catch(y){b.textContent="Gagal"}a.remove()}setTimeout(()=>b.textContent=l,1800)});
+if((location.hash||"")=="#status"){history.replaceState(null,"","#home");try{openStatus()}catch(e){}}
+try{if(localStorage.getItem("adm")=="1"){const h=document.querySelector(".hb");if(h){const bt=document.createElement("button");bt.className="btn alt";bt.id="stb";bt.textContent="📤 Status";bt.onclick=openStatus;h.appendChild(bt)}}}catch(e){}
 </script>
 </body>
 </html>
