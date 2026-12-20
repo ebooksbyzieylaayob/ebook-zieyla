@@ -723,6 +723,7 @@ document.getElementById("chips").onchange=e=>{au=e.target.value;list()};
 document.getElementById("pubs").onchange=e=>{pu=e.target.value;list()};
 document.getElementById("fan").innerHTML=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).slice(0,3).map(i=>`<img src="${IMG[imgN(i)]}" alt="">`).join("");
 window.addEventListener("hashchange",render);
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{try{const u=new URL(e.data&&e.data.url,location.origin);if(u.origin==location.origin){const x=u.hash||"#promo";if(location.hash!=x)location.hash=x;else render()}}catch(_){}})}catch(_){}
 let CART=new Set;try{CART=new Set(JSON.parse(localStorage.getItem("cart")||"[]").filter(t=>B.some(b=>b[0]==t)))}catch(e){}
 const saveCart=()=>{try{localStorage.setItem("cart",JSON.stringify([...CART]))}catch(e){}};
 const SV='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';

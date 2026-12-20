@@ -6,5 +6,5 @@ self.addEventListener('push',e=>{
 self.addEventListener('notificationclick',e=>{
   e.notification.close();const u=new URL((e.notification.data&&e.notification.data.url)||'/#promo',self.location.origin).href;
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{
-    for(const c of cs){if(c.url.startsWith(self.location.origin)&&'focus' in c){c.navigate&&c.navigate(u);return c.focus()}}
+    for(const c of cs){if(c.url.startsWith(self.location.origin)&&'focus' in c){try{c.postMessage({url:u})}catch(_){}try{c.navigate&&c.navigate(u)}catch(_){}return c.focus()}}
     return self.clients.openWindow(u)}))});
