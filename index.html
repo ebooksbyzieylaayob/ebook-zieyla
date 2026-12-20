@@ -171,7 +171,7 @@ h2[hidden]{display:none}
 @keyframes tkm{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tick{overflow-x:auto}.tk{animation:none}}
 .hero::before{display:none}
-.sp{display:inline-block;animation:spk 3.2s ease-in-out infinite;transform-origin:center;filter:drop-shadow(0 0 3px #e6c06a)}
+.nwh{overflow:hidden;display:block!important}.nwh::after{display:none!important}.mq{display:inline-block;white-space:nowrap;animation:mq 14s linear infinite}@keyframes mq{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.mq{animation:none}}.sp{display:inline-block;animation:spk 3.2s ease-in-out infinite;transform-origin:center;filter:drop-shadow(0 0 3px #e6c06a)}
 @keyframes spk{0%,100%{transform:scale(.9) rotate(-6deg);opacity:.75;filter:drop-shadow(0 0 1px #e6c06a)}50%{transform:scale(1.12) rotate(6deg);opacity:1;filter:drop-shadow(0 0 6px #f3d27a)}}
 @media (prefers-reduced-motion:reduce){.sp{animation:none}}
 .ch2{display:flex;justify-content:space-between;align-items:center;margin:-4px 0 4px}
@@ -435,7 +435,7 @@ const isNw=i=>{const p=P[i];if(p.o)return false;const d=p.a||(p.s&&p.s<=td?p.s:"
 function promos(){if(view=="bundle"){bundles();return}if(view=="penulis"||view=="publication"){document.getElementById("promo").innerHTML="";return}const q2=q.toLowerCase();if(view=="promo"&&FOC&&!q2&&st(FOC)!="end"){document.getElementById("promo").innerHTML=`<h2>Promo</h2><div class="pgrid">${pcard(FOC)}</div><a class="btn alt" href="#promo" style="margin-top:14px">Lihat semua promosi</a>`;return}let ids=Object.keys(P).filter(i=>st(i)!="end"&&!P[i].h).sort((a,b)=>dd(a)-dd(b));
  if(view=="bundle")ids=ids.filter(isBundle);if(view=="akan")ids=ids.filter(i=>st(i)=="soon");
  if(q2)ids=ids.filter(i=>(P[i].n+" "+B.filter(b=>b[4].includes(i)).map(b=>b[0]+" "+b[1]).join(" ")).toLowerCase().includes(q2));
- let nwH="";if((view=="promo"||view=="home")&&!q2){const nw=ids.filter(isNw);if(nw.length){nwH=`<h2><span class="sp">✨</span> Promo Terbaru</h2><div class="${view=="home"?"strip":"pgrid"}">${nw.map(pcard).join("")}</div>`;ids=ids.filter(i=>!isNw(i))}}
+ let nwH="";if((view=="promo"||view=="home")&&!q2){const nw=ids.filter(isNw);if(nw.length){nwH=`<h2 class="nwh"><span class="mq"><span class="sp">✨</span> Promo Terbaru</span></h2><div class="${view=="home"?"strip":"pgrid"}">${nw.map(pcard).join("")}</div>`;ids=ids.filter(i=>!isNw(i))}}
  const N=ids.length,grid=view!="home"||q2,sh=grid?ids:ids.slice(0,6);
  const ttl=view=="bundle"?"Bundle &amp; kombo":view=="promo"?"Semua promosi":view=="akan"?"Akan datang":"Promosi semasa";
  document.getElementById("promo").innerHTML=nwH+(N?`<h2>${ttl}</h2><div class="${grid?"pgrid":"strip"}">${sh.map(pcard).join("")}</div>${!grid&&N>6?`<a class="btn alt" href="#promo" style="margin-top:14px">Lihat semua promosi (${N})</a>`:""}`:(view=="bundle"||view=="promo"||view=="akan"?`<h2>${ttl}</h2><p class="none">${view=="akan"?"Belum ada ebook atau promosi akan datang. Semak semula tidak lama lagi.":"Tiada promosi buat masa ini."}</p>`:""));pushRefresh()}
