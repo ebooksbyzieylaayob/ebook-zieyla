@@ -72,7 +72,7 @@ dialog::backdrop{background:var(--shade)}
 .fan{display:flex;justify-content:center;margin-top:20px;height:190px;overflow:hidden}
 .fan img{width:128px;height:auto;align-self:flex-end;border-radius:10px;border:2px solid #f3d9a3;box-shadow:0 10px 24px #0009;margin:0 -14px}
 .fan img:nth-child(1){transform:rotate(-8deg) translateY(14px)}.fan img:nth-child(2){transform:translateY(-4px);z-index:2;width:150px}.fan img:nth-child(3){transform:rotate(8deg) translateY(14px)}
-input[type=search]{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;margin-top:16px;box-shadow:0 4px 14px #5a123026}
+.sw{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;margin-top:16px}input[type=search]{box-shadow:0 4px 14px #5a123026}
 h2{display:flex;align-items:center;gap:12px;font-size:23px}h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .pc{position:relative;flex-basis:240px;border-radius:16px;box-shadow:0 6px 18px #5a123024}
 .rb{position:absolute;top:12px;left:0;z-index:1;background:var(--rose);color:#fff;padding:4px 12px 4px 10px;border-radius:0 99px 99px 0;font:600 12px Figtree,sans-serif;box-shadow:0 2px 6px #0004}
@@ -94,7 +94,7 @@ h1,h2,h3,.m h3,.pc b{font-family:"Cormorant Garamond",Georgia,serif;letter-spaci
 .badges{gap:0;margin:20px 0}.badges span{background:none;border:0;border-right:1px solid #d4b06a55;border-radius:0;padding:0 12px;margin:4px 0;color:#d9c7a4;font-size:13px}.badges span:first-child{padding-left:0}.badges span:last-child{border:0}
 .hero .btn.gold{background:#d4b06a;color:#160b11}.hero .btn.alt{color:#d4b06a;border-color:#d4b06a88}
 .fan{margin:30px 0 0;height:210px}.fan img{border:1px solid #d4b06a99;border-radius:3px;box-shadow:0 14px 30px #000a;width:132px}.fan img:nth-child(2){width:156px}
-input[type=search]{margin-top:22px;border-radius:2px;border:1px solid var(--line);box-shadow:none;padding:14px 16px}
+.sw{margin-top:22px}input[type=search]{border-radius:2px;border:1px solid var(--line);box-shadow:none;padding:14px 16px}
 h2{font-size:32px;font-weight:600;margin:40px 0 14px}h2::after{background:var(--gold);opacity:.45}
 .pc{flex-basis:232px;border-radius:3px;box-shadow:none;border:1px solid var(--line)}
 .pc b{font-size:21px;line-height:1.15;font-weight:700}.pc div{padding:14px;gap:8px}
@@ -129,7 +129,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:24px}
 #a2h{display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:#fff;font:14px/1.45 Figtree,sans-serif;color:var(--ink)}#a2h[hidden]{display:none}#a2h b{display:block;margin-bottom:2px}#a2h span{display:block;color:var(--mute)}#a2h button{margin-left:auto;background:none;border:0;font-size:24px;line-height:1;color:var(--mute);cursor:pointer;padding:0 2px}
 #nav a{flex:1;text-align:center;padding:14px 2px 12px;white-space:nowrap;color:var(--mute);text-decoration:none;font:600 13px Figtree,sans-serif;border-bottom:3px solid transparent;letter-spacing:.02em}
 #nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
-input[type=search]{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
+.sw{top:calc(env(safe-area-inset-top,0px) + 52px)!important}.sw{position:sticky;display:block}input[type=search]{padding-right:44px;-webkit-appearance:none;appearance:none}input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}.sx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;outline:none}.sx[hidden]{display:none}
 .sel[hidden]{display:none}
 .ad{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font:700 22px/1 Figtree,sans-serif;cursor:pointer;padding:0}.ad.on{background:var(--gold);color:var(--bt)}.ad:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #cartb{bottom:calc(78px + env(safe-area-inset-bottom,0px))}#cartb[hidden]{display:none}#cartb{background:#1c1218;color:#f3d9a3;border:1px solid #d4b06a;border-radius:99px}
@@ -194,7 +194,7 @@ h2[hidden]{display:none}
 <div class="fan" id="fan"></div>
 </header>
 <nav id="nav" aria-label="Menu"><a href="#home" data-v="home">Home</a><a href="#penulis" data-v="penulis">Penulis</a><a href="#publication" data-v="publication">Publication</a><a href="#promo" data-v="promo">Promo</a><a href="#bundle" data-v="bundle">Bundle</a><a href="#akan-datang" data-v="akan">Akan datang</a></nav>
-<input type="search" id="q" placeholder="Cari tajuk atau penulis" aria-label="Cari tajuk atau penulis">
+<div class="sw"><input type="search" id="q" placeholder="Cari tajuk atau penulis" aria-label="Cari tajuk atau penulis"><button class="sx" id="qx" aria-label="Padam carian" hidden>✕</button></div>
 <section id="promo"></section>
 <section id="bsec" class="bsec" hidden></section>
 <h2 id="lh"></h2>
@@ -755,7 +755,7 @@ document.addEventListener("click",e=>{const t=e.target;
  if(t.dataset.a!==undefined&&t.classList.contains("chip")){au=t.dataset.a;chips();list()}
  if(t.dataset.p)showPoster(t.dataset.p,t.src,t.alt);
  if(t===dlg)dlg.close()});
-document.getElementById("q").oninput=e=>{q=e.target.value;promos();list()};
+document.getElementById("q").oninput=e=>{q=e.target.value;document.getElementById("qx").hidden=!q;promos();list()};document.getElementById("qx").onclick=()=>{const i=document.getElementById("q");i.value="";q="";document.getElementById("qx").hidden=true;promos();list();i.focus()};
 if(CHANNEL)document.getElementById("ch").innerHTML=`<a class="btn alt" href="${CHANNEL}" target="_blank" rel="noopener">WhatsApp Channel</a>`;
 document.getElementById("pn").innerHTML=pushBox();pushRefresh();
 document.getElementById("chips").onchange=e=>{au=e.target.value;list()};
