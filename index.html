@@ -180,7 +180,7 @@ h2[hidden]{display:none}
 .cst{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
 .bgp{display:flex;flex-direction:column;gap:6px;margin-top:8px}.bgp .btn{margin:0!important;width:100%}.bgp [hidden]{display:none!important}
 .cf{display:flex;flex-direction:column;gap:6px;margin:10px 0 8px}.cf b{font-size:14px}.cf input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:16px Figtree,sans-serif}.cf small{display:block}.cfs{color:var(--mute);font-size:12px;line-height:1.4}
-.rw{display:flex;gap:6px;align-items:stretch}.rw .btn{flex:1;margin:0}.lkb{position:absolute;top:12px;left:14px;z-index:2;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--rose);display:grid;place-items:center;cursor:pointer}</style>
+.rw{display:flex;gap:6px;align-items:stretch}.rw .btn{flex:1;margin:0}.lkb{position:absolute;top:12px;left:14px;z-index:2;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--rose);display:grid;place-items:center;cursor:pointer}.fan.cf{position:relative}.fan.cf img{position:absolute;left:50%;bottom:0;margin:0!important;width:min(100px,25vw)!important;transform-origin:50% 100%}</style>
 </head>
 <body>
 <div class="w">
@@ -760,7 +760,7 @@ if(CHANNEL)document.getElementById("ch").innerHTML=`<a class="btn alt" href="${C
 document.getElementById("pn").innerHTML=pushBox();pushRefresh();
 document.getElementById("chips").onchange=e=>{au=e.target.value;list()};
 document.getElementById("pubs").onchange=e=>{pu=e.target.value;list()};
-(()=>{const fan=document.getElementById("fan"),ps=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).slice(0,9).map(i=>IMG[imgN(i)]),n=Math.floor(ps.length/3);if(!n)return;let k=0;const draw=()=>{fan.innerHTML=ps.slice(k*3,k*3+3).map(s=>`<img src="${s}" alt="">`).join("")};draw();if(n<2||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;fan.style.transition="opacity .7s ease";setInterval(()=>{if(document.hidden)return;fan.style.opacity=0;setTimeout(()=>{k=(k+1)%n;draw();fan.style.opacity=1},750)},4500)})();
+(()=>{const fan=document.getElementById("fan"),ps=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).slice(0,9).map(i=>IMG[imgN(i)]),N=ps.length;if(!N)return;fan.classList.add("cf");fan.innerHTML=ps.map(s=>`<img src="${s}" alt="">`).join("");const im=[...fan.children];let k=0;const put=()=>im.forEach((e,n)=>{let s=((n-k)%N+N)%N;if(s>N/2)s-=N;const x=s==0?[-50,-4,0,1.18,3,1]:s==1?[30,14,8,1,2,1]:s==-1?[-130,14,-8,1,2,1]:[-50,10,0,.8,1,0];e.style.transform=`translateX(${x[0]}%) translateY(${x[1]}px) rotate(${x[2]}deg) scale(${x[3]})`;e.style.zIndex=x[4];e.style.opacity=x[5]});put();if(N<4||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;requestAnimationFrame(()=>requestAnimationFrame(()=>im.forEach(e=>e.style.transition="transform .9s ease,opacity .9s ease")));setInterval(()=>{if(document.hidden)return;k=(k+1)%N;put()},3200)})();
 window.addEventListener("hashchange",render);
 try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{try{const u=new URL(e.data&&e.data.url,location.origin);if(u.origin==location.origin){const x=u.hash||"#promo";if(location.hash!=x)location.hash=x;else render()}}catch(_){}})}catch(_){}
 let CART=new Set;try{CART=new Set(JSON.parse(localStorage.getItem("cart")||"[]").filter(t=>B.some(b=>b[0]==t)))}catch(e){}
