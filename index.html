@@ -737,7 +737,7 @@ document.addEventListener("click",e=>{const t=e.target;
  if(t.dataset.p)showPoster(t.dataset.p,t.src,t.alt);
  if(t===dlg)dlg.close()});
 document.getElementById("q").oninput=e=>{q=e.target.value;promos();list()};
-if(CHANNEL)document.getElementById("ch").innerHTML=`<a class="btn alt" href="${CHANNEL}" target="_blank" rel="noopener">Ikuti Saluran WhatsApp untuk info promo</a>`;
+if(CHANNEL)document.getElementById("ch").innerHTML=`<a class="btn alt" href="${CHANNEL}" target="_blank" rel="noopener">WhatsApp Channel</a>`;
 document.getElementById("pn").innerHTML=pushBox();pushRefresh();
 document.getElementById("chips").onchange=e=>{au=e.target.value;list()};
 document.getElementById("pubs").onchange=e=>{pu=e.target.value;list()};
