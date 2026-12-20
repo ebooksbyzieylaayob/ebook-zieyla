@@ -1,0 +1,36 @@
+name: Notifikasi promo baru
+on:
+  push:
+    branches: [main]
+    paths: [notify.json]
+  workflow_dispatch:
+concurrency: notify
+jobs:
+  hantar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tunggu laman siap, kemudian hantar
+        env:
+          ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+          SITE: https://ebookszieylaayob.pages.dev
+        run: |
+          set -eu
+          if [ -z "${ADMIN_KEY:-}" ]; then echo "Secret ADMIN_KEY belum ditetapkan di GitHub"; exit 1; fi
+          ID=$(jq -r .id notify.json)
+          for i in $(seq 1 36); do
+            LIVE=$(curl -fsS "$SITE/notify.json?t=$RANDOM" 2>/dev/null | jq -r .id 2>/dev/null || true)
+            [ "$LIVE" = "$ID" ] && break
+            echo "Menunggu laman siap ($i)…"; sleep 10
+          done
+          [ "$LIVE" = "$ID" ] || { echo "Laman belum dikemas kini"; exit 1; }
+          CUR=""; SENT=0; FAIL=0
+          while : ; do
+            BODY=$(jq -c --arg c "$CUR" '{title,body:.body,url} + (if $c!="" then {cursor:$c} else {} end)' notify.json)
+            R=$(curl -fsS -X POST "$SITE/api/send" -H "Authorization: Bearer $ADMIN_KEY" -H "Content-Type: application/json" -d "$BODY")
+            SENT=$((SENT+$(echo "$R" | jq .sent))); FAIL=$((FAIL+$(echo "$R" | jq .failed)))
+            CUR=$(echo "$R" | jq -r '.next // empty')
+            [ -z "$CUR" ] && break
+          done
+          echo "Berjaya dihantar: $SENT, gagal: $FAIL"
