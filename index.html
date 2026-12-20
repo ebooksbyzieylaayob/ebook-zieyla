@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="eBooks Zieyla">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2a0d1a">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="eBooks by Zieyla Ayob">
 <meta property="og:title" content="eBooks by Zieyla Ayob">
@@ -143,6 +144,7 @@ input[type=search]{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
 .pt,.pt:focus,.pt:focus-visible,.pc *:focus,.pc *:focus-visible{outline:none;-webkit-tap-highlight-color:transparent}
 .pt.sel{font-weight:700;-webkit-text-stroke:.5px currentColor}
 h2[hidden]{display:none}
+.pnb{margin:12px 0}.pnmsg{font-size:13px;color:var(--mute);margin:6px 0 0}.pnmsg:empty{display:none}#pn{display:block}#pn .pnb{margin:10px 0 0}
 .bsec{margin:18px 0 0;padding:18px 16px 6px;background:linear-gradient(160deg,#1c1218,#3a1426);border-radius:16px;color:#f3d9a3}
 .bsec h2{color:#f3d9a3;margin:0 0 4px;font-size:26px}.bsec h2::after{background:#d4b06a;opacity:.5}.bsec .none{color:#d9c49a!important;opacity:.85}
 .bsec[hidden]{display:none}
@@ -162,7 +164,7 @@ h2[hidden]{display:none}
 <h1>eBooks by Zieyla Ayob</h1>
 <p>Novel Melayu digital terus ke telefon anda. Pilih ebook kegemaran, lihat promo terkini, dan tempah melalui WhatsApp.</p>
 <div class="badges"><span>Fail dihantar dalam tempoh 24 jam - 48 jam</span><span id="cnt"></span><span>Tempah terus di WhatsApp</span></div>
-<div class="hb"><a class="btn gold" href="#promo">Lihat promosi</a><span id="ch"></span></div>
+<div class="hb"><a class="btn gold" href="#promo">Lihat promosi</a><span id="ch"></span><span id="pn"></span></div>
 <div class="fan" id="fan"></div>
 </header>
 <nav id="nav" aria-label="Menu"><a href="#home" data-v="home">Home</a><a href="#penulis" data-v="penulis">Penulis</a><a href="#publication" data-v="publication">Publication</a><a href="#promo" data-v="promo">Promo</a><a href="#bundle" data-v="bundle">Bundle</a><a href="#akan-datang" data-v="akan">Akan datang</a></nav>
@@ -178,6 +180,34 @@ h2[hidden]{display:none}
 <a class="btn fab" aria-label="Hubungi kami di WhatsApp" href="https://wa.me/60186686199?text=Salam%2C%20saya%20nak%20tanya%20tentang%20ebook." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <button class="btn fab" id="cartb" aria-label="Buka troli"></button>
 <dialog id="dlg"><div class="m" id="dm"></div></dialog>
+<script>(function(){
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const sa=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+const ok="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const L_ON="🔔 Notifikasi promo aktif · tekan untuk matikan",L_OFF="🔔 Beritahu saya bila ada promo terbaru";
+const msg=t=>document.querySelectorAll(".pnmsg").forEach(m=>m.textContent=t||"");
+const lab=t=>document.querySelectorAll("[data-push]").forEach(b=>b.textContent=t);
+const u8=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const r=atob(s+"=".repeat((4-s.length%4)%4));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function cur(){try{const r=await navigator.serviceWorker.getRegistration("/");return r?await r.pushManager.getSubscription():null}catch(_){return null}}
+window.pushBox=()=>(ok||ios)?`<div class="pnb" hidden><button class="btn alt" data-push type="button">${L_OFF}</button><p class="pnmsg"></p></div>`:"";
+let rdy=null;const ready=()=>rdy||(rdy=fetch("/api/key").then(r=>r.ok).catch(()=>false));
+window.pushRefresh=async()=>{if(!document.querySelector("[data-push]"))return;if(!(await ready()))return;document.querySelectorAll(".pnb").forEach(x=>x.hidden=false);if(!ok){lab(L_OFF);return}const s=await cur();lab(s&&Notification.permission==="granted"?L_ON:L_OFF)};
+async function on(){
+ if(Notification.permission==="denied"){msg("Notifikasi disekat. Benarkan notifikasi untuk laman ini dalam tetapan penyemak imbas, kemudian cuba semula.");return}
+ const p=await Notification.requestPermission();if(p!=="granted"){msg("Notifikasi tidak dibenarkan.");return}
+ const reg=await navigator.serviceWorker.register("/sw.js");await navigator.serviceWorker.ready;
+ const k=await (await fetch("/api/key")).json();
+ const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k.key)});
+ const r=await fetch("/api/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({subscription:sub.toJSON()})});
+ if(!r.ok)throw new Error("simpan");
+ lab(L_ON);msg("Terima kasih! Anda akan dapat notifikasi bila ada promo terbaru. Kami tak simpan nama atau nombor telefon anda.");
+ reg.showNotification("Notifikasi aktif ✓",{body:"Anda akan dapat tahu bila ada promo terbaru.",icon:"/icon-192.png",tag:"welcome"})}
+async function off(){const s=await cur();if(s){const e=s.endpoint;await s.unsubscribe();fetch("/api/unsubscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:e})}).catch(()=>{})}lab(L_OFF);msg("Notifikasi dimatikan.")}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-push]");if(!b)return;
+ if(!ok){msg(ios?"Di iPhone/iPad: tekan butang Kongsi (petak dengan anak panah) › Tambah ke Skrin Utama. Buka laman dari ikon itu, kemudian tekan butang ini semula.":"Penyemak imbas ini tidak menyokong notifikasi.");return}
+ b.disabled=true;try{(await cur())&&Notification.permission==="granted"?await off():await on()}catch(_){msg("Maaf, tak berjaya mengaktifkan notifikasi. Cuba lagi sebentar lagi.")}b.disabled=false});
+})();
+</script>
 <script>
 const WA="60186686199",CHANNEL="https://whatsapp.com/channel/0029Vb9rYbb7dmegn3jBDo0D";
 const IMG={"119":"p/d48d4fda685a.jpg","aq87":"p/90947e56b854.jpg","113":"p/38e796e8427e.jpg","114":"p/41a95c50292a.jpg","115":"p/f4eb679474ed.jpg","116":"p/eb058239e087.jpg","117":"p/81686a4d459e.jpg","118":"p/cb582c49a3f6.jpg","104":"p/127166c2b44e.jpg","105":"p/faa37ae3840b.jpg","106":"p/8051edff2d6a.jpg","107":"p/c6aec2e2d4d6.jpg","108":"p/fa7e293f8a71.jpg","109":"p/96dbd82bbd75.jpg","110":"p/5b2fb91bb4e5.jpg","111":"p/71110fd1e954.jpg","112":"p/17913a106dfa.jpg","ys2":"p/2a4a277045da.jpg","102":"p/3e01ae75229c.jpg","103":"p/95e69331bce3.jpg","101":"p/4207e7c3743d.jpg","100":"p/5ade5ef77e85.jpg","cb2":"p/9dccce3ddcea.jpg","98":"p/f83db270ff17.jpg","ca2":"p/98fd16eb4582.jpg","ca3":"p/e7c6cdc0edb8.jpg","ca4":"p/9d8b2cc98c3d.jpg","ca7":"p/62815aff9381.jpg","ca8":"p/cdad9f3ffdb4.jpg","ca9":"p/063c8e9ef95f.jpg","ca10":"p/bab45174d13c.jpg","99":"p/bab7e5c1b6da.jpg","ca6":"p/70ed25bc75ce.jpg","97":"p/afafbc52ebf2.jpg","96":"p/48d98b75f2d7.jpg","95":"p/f47d2b76a960.jpg","94":"p/db2ea63bd8ae.jpg","93":"p/5123116348dc.jpg","92":"p/e42a31652771.jpg","91":"p/52fc66a09fa0.jpg","90":"p/8a3c20ec6ba0.jpg","86":"p/752126d431d3.jpg","87":"p/cb5066ea54bf.jpg","88":"p/c678898be103.jpg","71":"p/3cf784e97158.jpg","72":"p/ea178ae605fa.jpg","73":"p/f933c4559e66.jpg","74":"p/3b024a4d3788.jpg","75":"p/78f3e8eb0d1e.jpg","76":"p/e06ce561737a.jpg","77":"p/3e832bd62ce5.jpg","78":"p/9098a97f3b58.jpg","79":"p/a6e86a744e4e.jpg","80":"p/8e54a004dd69.jpg","81":"p/184893ae79aa.jpg","82":"p/6fe1a9dd6870.jpg","83":"p/0e7637d5000f.jpg","84":"p/3fe6120e3fb7.jpg","85":"p/8eb6b9636144.jpg","52":"p/6fb0f490ceed.jpg","53":"p/fa647323e0e7.jpg","54":"p/d6723da54ec2.jpg","55":"p/dd4d81ef2306.jpg","56":"p/ed8c2c36dafa.jpg","57":"p/489489bede66.jpg","58":"p/897c7e45c8c9.jpg","59":"p/bb0c4fe8bc47.jpg","60":"p/b4352cb255d9.jpg","61":"p/964814a2c8c8.jpg","62":"p/2304f40c9f38.jpg","63":"p/7d806e3f874c.jpg","64":"p/049088aa61d1.jpg","65":"p/c0a6c62ffba9.jpg","66":"p/8541441237b1.jpg","67":"p/25acd153d2ee.jpg","68":"p/22159b95d3cb.jpg","69":"p/e81f62c19c38.jpg","70":"p/1b2613bc333e.jpg","39":"p/27dadd142357.jpg","40":"p/976d2848383a.jpg","q5":"p/fc8cd8794dd4.jpg","41":"p/112da4e25bef.jpg","42":"p/9b18afb3ad90.jpg","43":"p/72f0756f50d4.jpg","44":"p/b2be353c827b.jpg","45":"p/4ea3c860751d.jpg","47":"p/dc91802b716b.jpg","q6":"p/c20604c471ae.jpg","48":"p/b3f75b6b35cc.jpg","49":"p/5c2eb2a856ea.jpg","50":"p/899a5571d6ad.jpg","51":"p/9b095c40d65a.jpg","25":"p/62db7fc75b0e.jpg","26":"p/b37dd1abbd9b.jpg","27":"p/d0d811608763.jpg","28":"p/01018019fdb1.jpg","q2":"p/e7658b03d596.jpg","q3":"p/7ce7f6cd1040.jpg","q4":"p/25a0d42a3ec2.jpg","29":"p/8c98e3baa6d3.jpg","30":"p/ebbef3c8722e.jpg","31":"p/343327b583c4.jpg","32":"p/9b83745cca2f.jpg","33":"p/2ddf19d0e5c2.jpg","34":"p/35f7382ec8b4.jpg","35":"p/42e08fadc19f.jpg","36":"p/7d68deb35bb1.jpg","37":"p/d258df1361ce.jpg","38":"p/ef37fbc24926.jpg","1": "p/511e06c825e5.jpg", "2": "p/3752cd08260c.jpg", "3": "p/552052385502.jpg", "4": "p/ffffa095a581.jpg", "5": "p/dedbbb9b07c1.jpg", "6": "p/9a37777cc146.jpg", "7": "p/56bdad0f0e87.jpg", "8": "p/dca12ea8875b.jpg", "9": "p/814c9b5049c8.jpg", "10": "p/e14a4363a821.jpg", "11": "p/125a2809b41f.jpg", "12": "p/8e7aec657e55.jpg", "13": "p/34d5da056946.jpg", "14": "p/24c3f9777804.jpg", "15": "p/cbcdabc6a793.jpg", "16": "p/3251b527eb65.jpg", "17": "p/368ca1e3eb83.jpg", "18": "p/26db1ee25e1f.jpg", "19": "p/4d9b36797883.jpg", "21": "p/fd4883e7eaa3.jpg", "22": "p/e48723b55a13.jpg", "23": "p/796c919da523.jpg", "24": "p/9201f1fb2015.jpg", "20": "p/7030106ab148.jpg"};
@@ -381,7 +411,7 @@ function promos(){if(view=="bundle"){bundles();return}if(view=="penulis"||view==
  let nwH="";if(view=="promo"&&!q2){const nw=ids.filter(isNw);if(nw.length){nwH=`<h2>✨ Promo Terbaru</h2><div class="pgrid">${nw.map(pcard).join("")}</div>`;ids=ids.filter(i=>!isNw(i))}}
  const N=ids.length,grid=view!="home"||q2,sh=grid?ids:ids.slice(0,6);
  const ttl=view=="bundle"?"Bundle &amp; kombo":view=="promo"?"Semua promosi":view=="akan"?"Akan datang":"Promosi semasa";
- document.getElementById("promo").innerHTML=nwH+(N?`<h2>${ttl}</h2><div class="${grid?"pgrid":"strip"}">${sh.map(pcard).join("")}</div>${!grid&&N>6?`<a class="btn alt" href="#promo" style="margin-top:14px">Lihat semua promosi (${N})</a>`:""}`:(view=="bundle"||view=="promo"||view=="akan"?`<h2>${ttl}</h2><p class="none">${view=="akan"?"Belum ada ebook atau promosi akan datang. Semak semula tidak lama lagi.":"Tiada promosi buat masa ini."}</p>`:""))}
+ document.getElementById("promo").innerHTML=(view=="promo"&&!q2?pushBox():"")+nwH+(N?`<h2>${ttl}</h2><div class="${grid?"pgrid":"strip"}">${sh.map(pcard).join("")}</div>${!grid&&N>6?`<a class="btn alt" href="#promo" style="margin-top:14px">Lihat semua promosi (${N})</a>`:""}`:(view=="bundle"||view=="promo"||view=="akan"?`<h2>${ttl}</h2><p class="none">${view=="akan"?"Belum ada ebook atau promosi akan datang. Semak semula tidak lama lagi.":"Tiada promosi buat masa ini."}</p>`:""));pushRefresh()}
 function chips(){const a=[...new Set(B.map(b=>b[1]))].sort((x,y)=>x.localeCompare(y));document.getElementById("cnt").textContent=B.length+" ebook, "+a.length+" penulis";
  document.getElementById("chips").innerHTML=["",...a].map(x=>`<option value="${x}"${x==au?" selected":""}>${x||"Semua penulis ("+a.length+")"}${x?" ("+B.filter(b=>b[1]==x).length+")":""}</option>`).join("");
  const ps=[...Object.keys(PUBL),OTH].filter(k=>B.some(b=>pubOf(b)==k));
@@ -686,6 +716,7 @@ document.addEventListener("click",e=>{const t=e.target;
  if(t===dlg)dlg.close()});
 document.getElementById("q").oninput=e=>{q=e.target.value;promos();list()};
 if(CHANNEL)document.getElementById("ch").innerHTML=`<a class="btn alt" href="${CHANNEL}" target="_blank" rel="noopener">Ikuti Saluran WhatsApp untuk info promo</a>`;
+document.getElementById("pn").innerHTML=pushBox();pushRefresh();
 document.getElementById("chips").onchange=e=>{au=e.target.value;list()};
 document.getElementById("pubs").onchange=e=>{pu=e.target.value;list()};
 document.getElementById("fan").innerHTML=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).slice(0,3).map(i=>`<img src="${IMG[imgN(i)]}" alt="">`).join("");
