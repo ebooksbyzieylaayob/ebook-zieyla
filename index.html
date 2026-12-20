@@ -165,12 +165,19 @@ h2[hidden]{display:none}
 .hb{gap:8px}#ch{margin-top:0}#pn .pnb{margin:0}
 .fan{margin:16px 0 0;height:125px}
 .fan img{width:88px}.fan img:nth-child(2){width:104px}
+.tick{margin:-22px -20px 16px;overflow:hidden;background:#d4b06a1a;border-bottom:1px solid #d4b06a55;white-space:nowrap}
+.tk{display:inline-flex;animation:tkm 45s linear infinite;padding:9px 0;font-size:14px;color:#e6cd98;letter-spacing:.2px}
+.tk span{flex:none}
+@keyframes tkm{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tick{overflow-x:auto}.tk{animation:none}}
+.hero::before{display:none}
 </style>
 </head>
 <body>
 <div class="w">
 <div id="a2h" hidden><div><b>Simpan di skrin telefon anda</b><span id="a2t"></span></div><button id="a2c" aria-label="Tutup">×</button></div>
 <header class="hero" id="hero">
+<div class="tick" aria-label="Tambah laman ini ke skrin telefon anda untuk dapatkan info promo terkini"><div class="tk"><span>📲 Tambah laman ini ke skrin telefon anda untuk dapatkan info promo terkini &nbsp;✦&nbsp; Jangan terlepas harga istimewa setiap hari &nbsp;✦&nbsp; Buka terus dari skrin utama, tempah mudah di WhatsApp &nbsp;✦&nbsp; </span><span aria-hidden="true">📲 Tambah laman ini ke skrin telefon anda untuk dapatkan info promo terkini &nbsp;✦&nbsp; Jangan terlepas harga istimewa setiap hari &nbsp;✦&nbsp; Buka terus dari skrin utama, tempah mudah di WhatsApp &nbsp;✦&nbsp; </span></div></div>
 <h1>eBooks by Zieyla Ayob</h1>
 <p>Novel Melayu digital terus ke telefon anda. Pilih ebook kegemaran, lihat promo terkini, dan tempah melalui WhatsApp.</p>
 <div class="badges"><span>Fail dihantar dalam tempoh 24 jam - 48 jam</span><span id="cnt"></span><span>Tempah terus di WhatsApp</span></div>
