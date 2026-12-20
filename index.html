@@ -777,7 +777,9 @@ const cartItems=()=>[...CART].map(t=>B.find(b=>b[0]==t)).filter(Boolean);
 const cartMsg=(cu)=>{const it=cartItems(),r=cartCalc(),ak=b=>{const a=gk(b);return a&&r.groups.some(g=>g.id==a)?a:null};
  const gs={};r.groups.forEach(g=>{const bs=it.filter(b=>ak(b)==g.id);if(g.n>1)gs[g.id]=g});
  const pl=id=>{if(id&&isBn(id)){const x=BUN[+id.slice(2)].x;return x&&P[x]&&posterUrl(x)?["Poster bundle:\n"+posterUrl(x)]:[]}return id&&P[id]&&posterUrl(id)?["Poster promo:\n"+posterUrl(id)]:[]};
- const ent=it.filter(b=>!gs[ak(b)]).map(b=>{const p=price(b);return["𝗧𝗔𝗝𝗨𝗞: "+b[0],"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1],"𝗛𝗔𝗥𝗚𝗔 : "+(p?"RM"+pf(p.v):""),...pl(b[4].find(i=>st(i)=="on"))]});
+ const sg=it.filter(b=>!gs[ak(b)]),plain=b=>!b[4].find(i=>st(i)=="on"),pa={},dn=new Set(),ent=[];sg.forEach(b=>{if(plain(b))(pa[b[1]]=pa[b[1]]||[]).push(b)});
+ sg.forEach(b=>{if(plain(b)&&pa[b[1]].length>1){if(dn.has(b[1]))return;dn.add(b[1]);const L=pa[b[1]],ps=L.map(price).filter(Boolean),tot=ps.reduce((s,p)=>s+ +p.v,0);ent.push(["𝗧𝗔𝗝𝗨𝗞:\n"+L.map(x=>"• "+x[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1],"𝗛𝗔𝗥𝗚𝗔 : "+(ps.length?"RM"+pf(+tot.toFixed(2)):"")+(ps.length&&ps.length<L.length?" (+ ebook tanpa harga)":"")]);return}
+  const p=price(b);ent.push(["𝗧𝗔𝗝𝗨𝗞: "+b[0],"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1],"𝗛𝗔𝗥𝗚𝗔 : "+(p?"RM"+pf(p.v):""),...pl(b[4].find(i=>st(i)=="on"))])});
  Object.values(gs).forEach(g=>{const bs=it.filter(b=>ak(b)==g.id),hg="𝗛𝗔𝗥𝗚𝗔 : RM"+pf(+g.cost.toFixed(2))+(g.tip?" ("+g.tip+")":"");
   ent.push(g.full?["𝗧𝗔𝗝𝗨𝗞: "+nm(g.id),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)]:["𝗧𝗔𝗝𝗨𝗞:\n"+bs.map(b=>"• "+b[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)])});
  const part=r.lines.filter(l=>!gs[l.id]);
