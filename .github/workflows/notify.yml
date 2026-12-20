@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Tunggu laman siap, kemudian hantar
         env:
           ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
@@ -19,6 +21,10 @@ jobs:
           set -eu
           if [ -z "${ADMIN_KEY:-}" ]; then echo "Secret ADMIN_KEY belum ditetapkan di GitHub"; exit 1; fi
           ID=$(jq -r .id notify.json)
+          if [ "${{ github.event_name }}" = "push" ]; then
+            PREV=$(git show HEAD^:notify.json 2>/dev/null | jq -r .id 2>/dev/null || true)
+            if [ "$PREV" = "$ID" ]; then echo "Promo sama ($ID), tiada notifikasi baru"; exit 0; fi
+          fi
           for i in $(seq 1 36); do
             LIVE=$(curl -fsS "$SITE/notify.json?t=$RANDOM" 2>/dev/null | jq -r .id 2>/dev/null || true)
             [ "$LIVE" = "$ID" ] && break
