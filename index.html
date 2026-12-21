@@ -764,7 +764,7 @@ function openB(i){const b=B[i],p=price(b),ps=b[4].filter(x=>st(x)!="end");
  <div class="pgr"><p style="color:var(--mute)">${b[2]?num(b[2])+(/\D/.test(b[2])?"+":"")+" muka surat":""}</p>${RV[b[0]]&&RV[b[0]].length?`<button class="rvp" data-rv="${i}">⭐ Review</button>`:""}</div></div></div></div><div class="eb">
  <div class="sh"><b>Sinopsis</b></div><p class="sny">${S[b[0]]||"Sinopsis ebook ini akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p></div>
  ${ps.map(x=>`<img src="${IMG[imgN(x)]||""}" alt="Poster ${P[x].n}">`).join("")}
- <div class="bgp"><button class="btn alt" data-add="${i}">Tambah ke troli</button><button class="btn alt" data-cart hidden></button><a class="btn" href="#" data-ob="${i}">Beli di WhatsApp</a></div>`;
+ <div class="bgp"><a class="btn" href="#" data-ob="${i}">Order</a></div>`;
  dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close();syncAd()}
 dm.addEventListener("click",e=>{const c=e.target.closest("[data-copy],[data-copyp]");if(!c)return;const l0=c.dataset.l0||(c.dataset.l0=c.innerHTML),u=c.dataset.copyp?location.origin+"/promo/"+c.dataset.copyp+"/":location.origin+"/ebook/"+SLG[+c.dataset.copy]+"/",ok=()=>{c.textContent="✅";setTimeout(()=>{c.innerHTML=l0},2200)};
  const fb=()=>{const x=document.createElement("textarea");x.value=u;x.style.cssText="position:fixed;opacity:0";dm.appendChild(x);x.select();try{document.execCommand("copy");ok()}catch(_){prompt("Salin pautan ini:",u)}x.remove()};
