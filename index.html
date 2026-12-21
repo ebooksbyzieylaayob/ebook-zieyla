@@ -393,7 +393,7 @@ const T=new Date(),td=T.getFullYear()+"-"+String(T.getMonth()+1).padStart(2,"0")
 const fd=s=>{const[a,b,c]=s.split("-");return +c+" "+M[b-1]+" "+a};
 const st=id=>{const p=P[id];return p.s&&td<p.s?"soon":p.e&&td>p.e?"end":"on"};
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
-const promoUrl=x=>"https://ebookszieylaayob.pages.dev/promo/"+x+"/";const posterUrl=x=>[imgN(x),...(P[x].x||[])].map(k=>IMG[k]).filter(v=>v&&v.startsWith("p/")).map(v=>"https://ebookszieylaayob.pages.dev/"+v).join("\n");
+const promoUrl=x=>"https://ebookszieylaayob.pages.dev/o/"+x+"/";const posterUrl=x=>[imgN(x),...(P[x].x||[])].map(k=>IMG[k]).filter(v=>v&&v.startsWith("p/")).map(v=>"https://ebookszieylaayob.pages.dev/"+v).join("\n");
 const dl=d=>d.split(" · ").map(s=>{const m=s.match(/\s*\((?:harga )?asal (RM[\d.]+)\)/);return m?'<s class="ho">'+m[1]+'</s> '+s.replace(m[0],""):s}).join(" · ");
 const auth=l=>[...new Set(l.filter(Boolean))].join(", ");
 const hdr=cu=>("𝗢𝗥𝗗𝗘𝗥 𝗙𝗢𝗥𝗠\n\n𝗗𝗦 : Zieyla Ayob\n\n𝗡𝗔𝗠𝗔 : "+(cu?cu.n:"")+"\n𝗡𝗢. 𝗧𝗘𝗟𝗘𝗙𝗢𝗡 : "+(cu?cu.p:"")+"\n𝗘𝗠𝗔𝗜𝗟 : "+(cu?cu.e:"")+"\n\n");
