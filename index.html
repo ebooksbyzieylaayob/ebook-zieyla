@@ -797,8 +797,8 @@ const cartMsg=(cu)=>{const it=cartItems(),r=cartCalc(),ak=b=>{const a=gk(b);retu
   ent.push(g.full?["𝗧𝗔𝗝𝗨𝗞: "+nm(g.id),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)]:["𝗧𝗔𝗝𝗨𝗞:\n"+bs.map(b=>"• "+b[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)])});
  const part=r.lines.filter(l=>!gs[l.id]);
  const forms=ent.map(e=>hdr(cu)+e[0]+"\n"+e[1]+"\n\n"+e.slice(2).join("\n")).concat(part.map(l=>hdr(cu)+(isBn(l.id)?"Bundle ":"Promo ")+l.name+": "+l.n+" ebook RM"+pf(+l.cost.toFixed(2))+(l.tip?" ("+l.tip+")":"")));
- if(forms.length<2)return forms.join("")+(r.miss||!forms.length?"":"\n\n𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total));
- return forms.join("\n\n━━━━━━━━━━━━━━\n\n")+(r.miss?"":"\n\n━━━━━━━━━━━━━━\n𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total));};
+ if(forms.length<2)return forms.join("")+(r.miss||!forms.length?"":"\n\n_*𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total)+"*_");
+ return forms.join("\n\n━━━━━━━━━━━━━━\n\n")+(r.miss?"":"\n\n━━━━━━━━━━━━━━\n_*𝗝𝗨𝗠𝗟𝗔𝗛 : RM"+pf(r.total)+"*_");};
 const TC={},FR={};
 const tiers=id=>{if(TC[id])return TC[id];if(isBn(id)){const o={};BUN[+id.slice(2)].r.forEach(y=>o[y[0]]=y[1]);return TC[id]=o}const p=P[id],t={};
  if(["p40","p41","p68","p85"].includes(id))return TC[id]={};
