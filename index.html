@@ -799,6 +799,7 @@ const tiers=id=>{if(TC[id])return TC[id];if(isBn(id)){const o={};BUN[+id.slice(2
  if(["p40","p41","p68","p85"].includes(id))return TC[id]={};
  {const fm=((p.d||"").replace(/\s*\([^)]*\)/g,"")).match(/beli\s*(\d+)\s*percuma\s*(\d+)/i)||(p.bf||"").match(/beli\s*(\d+)\s*percuma\s*(\d+)/i);if(fm)FR[id]=[+fm[1],+fm[2]]}
  (p.d||"").replace(/\s*\([^)]*\)/g,"").split(/\s*·\s*/).forEach(s=>{
+  {const bf=s.match(/(?:buy|beli)\s*(\d+)\s*(?:free|percuma)\s*(\d+)\D*?RM\s?(\d+(?:\.\d+)?)/i);if(bf){const q=+bf[1]+ +bf[2];if(!t[q])t[q]=+bf[3];return}}
   if(/percuma|free|foc|ke atas|diskaun|preorder|ezine|\+|\//i.test(s))return;
   const rm=s.match(/RM\s?(\d+(?:\.\d+)?)/);if(!rm)return;const pr=+rm[1];let q=0,m;
   if(/^(single|sebuah|1 (ebook|buku|unit))/i.test(s)||/^RM[\d.]+ (sebuah|seunit)/i.test(s))q=1;
