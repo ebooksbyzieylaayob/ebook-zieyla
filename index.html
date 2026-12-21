@@ -396,7 +396,7 @@ const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const posterUrl=x=>[imgN(x),...(P[x].x||[])].map(k=>IMG[k]).filter(v=>v&&v.startsWith("p/")).map(v=>"https://ebookszieylaayob.pages.dev/"+v).join("\n");
 const dl=d=>d.split(" · ").map(s=>{const m=s.match(/\s*\((?:harga )?asal (RM[\d.]+)\)/);return m?'<s class="ho">'+m[1]+'</s> '+s.replace(m[0],""):s}).join(" · ");
 const auth=l=>[...new Set(l.filter(Boolean))].join(", ");
-const hdr=cu=>("𝗢𝗥𝗗𝗘𝗥 𝗙𝗢𝗥𝗠\n\n𝗗𝗦 : Zieyla Ayob\n\n𝗡𝗔𝗠𝗔 : "+(cu?cu.n:"")+"\n𝗡𝗢. 𝗧𝗘𝗟𝗘𝗙𝗢𝗡 : "+(cu?cu.p:"")+"\n𝗘𝗠𝗔𝗜𝗟 : "+(cu?cu.e:"")+"\n");
+const hdr=cu=>("𝗢𝗥𝗗𝗘𝗥 𝗙𝗢𝗥𝗠\n\n𝗗𝗦 : Zieyla Ayob\n\n𝗡𝗔𝗠𝗔 : "+(cu?cu.n:"")+"\n𝗡𝗢. 𝗧𝗘𝗟𝗘𝗙𝗢𝗡 : "+(cu?cu.p:"")+"\n𝗘𝗠𝗔𝗜𝗟 : "+(cu?cu.e:"")+"\n\n");
 const ofm=(t,a,x,hg,cu)=>hdr(cu)+"𝗧𝗔𝗝𝗨𝗞: "+t+"\n𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+(a||"")+"\n\n𝗛𝗔𝗥𝗚𝗔 : "+(hg||"")+(x?"\n\n"+x:"");
 const wp=(x,cu)=>ofm(P[x].n,auth(B.filter(b=>b[4].includes(x)).map(b=>b[1])),posterUrl(x)?`${P[x].h?"𝗣𝗼𝘀𝘁𝗲𝗿 𝗯𝘂𝗻𝗱𝗹𝗲:":"𝗣𝗼𝘀𝘁𝗲𝗿 𝗽𝗿𝗼𝗺𝗼:"}\n${posterUrl(x)}`:"",(P[x].d||"").replace(/\s*\([^)]*\)/g,"").split(/\s*·\s*/).join(" / "),cu);
 const num=n=>String(n).replace(/\D/g,"");
