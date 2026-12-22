@@ -915,7 +915,8 @@ let RET="";function cartSyn(tt){const b=B.find(x=>x[0]==tt);if(!b)return;const p
  document.getElementById("cl").onclick=()=>dlg.close();document.getElementById("csb").onclick=()=>openCart()}
 dm.addEventListener("click",e=>{const c=e.target.closest("[data-cs]");if(c)cartSyn(decodeURIComponent(c.dataset.cs))});
 dm.addEventListener("keydown",e=>{if(e.key=="Enter"){const c=e.target.closest&&e.target.closest("[data-cs]");if(c)cartSyn(decodeURIComponent(c.dataset.cs))}});
-dlg.addEventListener("close",()=>{RET="";OFN=null});if((location.hash||"")=="#troli"){try{RET=sessionStorage.getItem("ret")||"";sessionStorage.removeItem("ret")}catch(e){}history.replaceState(null,"","#home");try{openCart()}catch(e){}}
+dlg.addEventListener("close",()=>{RET="";OFN=null});{const lm=/^#ls=(p\d+|bn\d+)$/.exec(location.hash||"");if(lm){history.replaceState(null,"","#home");try{NAV=[];if(lm[1].startsWith("bn")){if(BUN[+lm[1].slice(2)])openBN(+lm[1].slice(2))}else if(P[lm[1]])openPS(lm[1])}catch(e){}}}
+if((location.hash||"")=="#troli"){try{RET=sessionStorage.getItem("ret")||"";sessionStorage.removeItem("ret")}catch(e){}history.replaceState(null,"","#home");try{openCart()}catch(e){}}
 </script>
 </body>
 </html>
