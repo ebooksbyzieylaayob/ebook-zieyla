@@ -929,7 +929,7 @@ if(CHANNEL)document.getElementById("ch").innerHTML=`<a class="btn alt" href="${C
 document.getElementById("pn").innerHTML=pushBox();pushRefresh();
 document.getElementById("chips").onchange=e=>{au=e.target.value;list()};
 document.getElementById("pubs").onchange=e=>{pu=e.target.value;list()};
-(()=>{const fan=document.getElementById("fan"),ps=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).sort((x,y)=>imgN(y)-imgN(x)).map(i=>IMG[imgN(i)]),N=ps.length;if(!N)return;fan.classList.add("mq");const it=ps.map(s=>`<img src="${s}" alt="" decoding="async" loading="lazy">`).join("");fan.innerHTML=`<div class="mqt" style="animation-duration:${Math.max(200,N*30)}s">${it}${it}</div>`})();
+(()=>{const fan=document.getElementById("fan"),ps=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).sort((x,y)=>imgN(y)-imgN(x)).map(i=>IMG[imgN(i)]),N=ps.length;if(!N)return;fan.classList.add("mq");const it=ps.map(s=>`<img src="${s}" alt="" decoding="async" loading="lazy">`).join("");fan.innerHTML=`<div class="mqt" style="animation-duration:${Math.max(400,N*60)}s">${it}${it}</div>`})();
 window.addEventListener("hashchange",render);setInterval(()=>{document.querySelectorAll(".pc").forEach(c=>{const i=c.querySelector("img[data-p]"),r=c.querySelector(".rb");if(i&&r&&/lagi$/.test(r.textContent)){const n=rib(i.dataset.p);if(n!=r.textContent)r.textContent=n}})},60000);
 try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{try{const u=new URL(e.data&&e.data.url,location.origin);if(u.origin==location.origin){const x=u.hash||"#promo";if(location.hash!=x)location.hash=x;else render()}}catch(_){}})}catch(_){}
 let CART=new Set;try{CART=new Set(JSON.parse(localStorage.getItem("cart")||"[]").filter(t=>B.some(b=>b[0]==t)))}catch(e){}
