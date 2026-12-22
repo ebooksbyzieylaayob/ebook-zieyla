@@ -886,6 +886,8 @@ dm.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest("[dat
 dm.addEventListener("click",e=>{const c=e.target.closest("[data-copy],[data-copyp]");if(!c)return;const l0=c.dataset.l0||(c.dataset.l0=c.innerHTML),u=c.dataset.copyp?location.origin+"/promo/"+c.dataset.copyp+"/":location.origin+"/ebook/"+SLG[+c.dataset.copy]+"/",ok=()=>{c.textContent="✅";setTimeout(()=>{c.innerHTML=l0},2200)};
  const fb=()=>{const x=document.createElement("textarea");x.value=u;x.style.cssText="position:fixed;opacity:0";dm.appendChild(x);x.select();try{document.execCommand("copy");ok()}catch(_){prompt("Salin pautan ini:",u)}x.remove()};
  try{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u).then(ok,fb):fb()}catch(_){fb()}});
+BUN.push({"a":"Amra · Mix & Match","t":["Haq Milik Elyana", "Jadikan Aku Cinta Terakhirmu", "Bahagia Yang Tertunda", "Kerana Kau Pilih Aku", "Leftenan Izrael: Kau Satu Tiada Ganti", "Takkan Pernah Terganti", "Do You Love Me Tuan Leftenan?", "Tuan Leftenan Milik Dhia", "My Sweet Guard Tuan Leftenan", "Calon Isteri Tuan Mejar"],"r":[],"note":"Mix & Match (2 ebook, ebook Amra sahaja): RM18+RM18 = RM30 · RM18+RM15 = RM30 · RM18+RM10 = RM25 · RM15+RM10 = RM20","mm":1});
+const MMP={"18,18":30,"18,15":30,"18,10":25,"15,10":20};
 const bnKey=b=>{const j=BUN.findIndex(g=>g.r.length&&g.t.includes(b[0]));return j<0?null:"bn"+j};
 const isBn=k=>/^bn\d+$/.test(k),nm=k=>isBn(k)?BUN[+k.slice(2)].a:P[k].n,memN=k=>isBn(k)?BUN[+k.slice(2)].t.length:B.filter(b=>b[4].includes(k)).length;
 const gk=b=>{const a=b[4].find(i=>st(i)=="on");if(a&&(Object.keys(tiers(a)).length||FR[a]))return a;return bnKey(b)};
@@ -942,8 +944,9 @@ const cartMsg=(cu)=>{const it=cartItems(),r=cartCalc(),ak=b=>{const a=gk(b);retu
   const p=price(b);ent.push(["𝗧𝗔𝗝𝗨𝗞: "+b[0],"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1],"𝗛𝗔𝗥𝗚𝗔 : "+(p?"RM"+pf(p.v):""),...pl(b[4].find(i=>st(i)=="on"))])});
  Object.values(gs).forEach(g=>{const bs=it.filter(b=>ak(b)==g.id),hg="𝗛𝗔𝗥𝗚𝗔 : RM"+pf(+g.cost.toFixed(2))+(g.tip?" ("+g.tip+")":"");
   ent.push(g.full?["𝗧𝗔𝗝𝗨𝗞: "+nm(g.id),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)]:["𝗧𝗔𝗝𝗨𝗞:\n"+bs.map(b=>"• "+b[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)])});
- const part=r.lines.filter(l=>!gs[l.id]);
+ const part=r.lines.filter(l=>!gs[l.id]&&l.id!="mm"),mml=r.lines.find(l=>l.id=="mm");
  const forms=ent.map(e=>hdr(cu)+e[0]+"\n"+e[1]+"\n\n"+e.slice(2).join("\n")).concat(part.map(l=>hdr(cu)+(isBn(l.id)?"Bundle ":"Promo ")+l.name+": "+l.n+" ebook RM"+pf(+l.cost.toFixed(2))+(l.tip?" ("+l.tip+")":"")));
+ const xt=mml?"𝗠𝗶𝘅 & 𝗠𝗮𝘁𝗰𝗵 𝗔𝗺𝗿𝗮: "+mml.n+" ebook RM"+pf(+mml.cost.toFixed(2))+" (jimat RM"+pf(+mml.save.toFixed(2))+")":"";if(xt&&forms.length)forms.push(xt);
  if(forms.length<2)return forms.join("")+(r.miss||!forms.length?"":"\n\n_*JUMLAH : RM"+pf(r.total)+"*_");
  return forms.join("\n\n━━━━━━━━━━━━━━\n\n")+(r.miss?"":"\n\n━━━━━━━━━━━━━━\n_*JUMLAH : RM"+pf(r.total)+"*_");};
 const TC={},FR={};
@@ -961,18 +964,21 @@ const tiers=id=>{if(TC[id])return TC[id];if(isBn(id)){const o={};BUN[+id.slice(2
   else if(/^RM[\d.]+$/i.test(s.trim()))q=1;
   if(q&&!t[q])t[q]=pr});
  if(p.pp&&!t[1])t[1]=p.pp;if(id=="p102")t[3]=26;return TC[id]=t};
-function cartCalc(){const it=cartItems(),g={},lines=[],groups=[];let total=0,miss=false;
+const mmOk=x=>x.b[1]=="Amra"&&[10,15,18].includes(x.u);
+function cartCalc(){const it=cartItems(),g={},lines=[],groups=[],pool=[];let total=0,miss=false;
  it.forEach(b=>{const a=gk(b),pr=price(b);const k=a&&pr?a:"_"+b[0];(g[k]=g[k]||[]).push({b,u:pr?+pr.v:null})});
  Object.entries(g).forEach(([k,L])=>{
-  if(k[0]=="_"){const x=L[0];if(x.u==null)miss=true;else total+=x.u;return}
+  if(k[0]=="_"){const x=L[0];if(x.u==null)miss=true;else if(mmOk(x))pool.push(x);else total+=x.u;return}
   const t={...tiers(k)},n=L.length,known=L.filter(x=>x.u!=null).map(x=>x.u),unit=t[1]??(known.length?known.reduce((s,v)=>s+v,0)/known.length:null);
   if(FR[k]&&unit!=null)t[FR[k][0]+FR[k][1]]=FR[k][0]*unit;
   const single=L.reduce((s,x)=>s+(x.u??unit??0),0),c=[0],how=[[]];
   for(let i=1;i<=n;i++){c[i]=Infinity;how[i]=[];
    for(const q of Object.keys(t).map(Number)){if(q<=i&&c[i-q]+t[q]<c[i]){c[i]=c[i-q]+t[q];how[i]=[...how[i-q],q]}}
    if(unit!=null&&c[i-1]+unit<c[i]){c[i]=c[i-1]+unit;how[i]=[...how[i-1],1]}}
-  const fz=!isBn(k)&&P[k].fz;let cost=isFinite(c[n])?c[n]:single;if(FR[k]&&!Object.keys(tiers(k)).length&&known.length==n){const fc=Math.floor(n/(FR[k][0]+FR[k][1]))*FR[k][1];cost=single-known.slice().sort((x,y)=>x-y).slice(0,fc).reduce((s,v)=>s+v,0)}if(fz&&n>fz&&isFinite(c[n-1]))cost=c[n-1];const tip=fz&&n>=fz?(n>fz?"termasuk 1 ebook FREE":"layak 1 ebook FREE, pilih 1 tajuk lagi"):"";total+=Math.min(cost,single);groups.push({id:k,n,cost:Math.min(cost,single),full:n==memN(k),tip});
+  const fz=!isBn(k)&&P[k].fz;let cost=isFinite(c[n])?c[n]:single;if(FR[k]&&!Object.keys(tiers(k)).length&&known.length==n){const fc=Math.floor(n/(FR[k][0]+FR[k][1]))*FR[k][1];cost=single-known.slice().sort((x,y)=>x-y).slice(0,fc).reduce((s,v)=>s+v,0)}if(fz&&n>fz&&isFinite(c[n-1]))cost=c[n-1];const tip=fz&&n>=fz?(n>fz?"termasuk 1 ebook FREE":"layak 1 ebook FREE, pilih 1 tajuk lagi"):"";{const cc=Math.min(cost,single);if(cc>=single&&L.every(mmOk))L.forEach(x=>pool.push(x));else{total+=cc;groups.push({id:k,n,cost:cc,full:n==memN(k),tip})}}
   if(n>1&&(cost<single||tip))lines.push({id:k,n,cost,save:Math.max(0,single-cost),name:nm(k),full:n==memN(k),tip,how:how[n].filter(q=>q>1)})});
+ {let ps=pool.map(x=>x.u),sv=0,np=0;const ord=[["18,18",6],["15,10",5],["18,15",3],["18,10",3]];for(const[kk,s]of ord){const[a,b2]=kk.split(",").map(Number);for(;;){const ia=ps.indexOf(a);if(ia<0)break;const t2=ps.slice();t2.splice(ia,1);const ib=t2.indexOf(b2);if(ib<0)break;t2.splice(ib,1);ps=t2;sv+=s;np++}}
+  const sum=pool.reduce((s,x)=>s+x.u,0);total+=sum-sv;if(sv>0)lines.push({id:"mm",n:np*2,cost:np*2?sum-ps.reduce((s,v)=>s+v,0)-sv:0,save:sv,name:"Amra · Mix & Match",full:false,tip:"",how:[]})}
  return{lines,groups,total:+total.toFixed(2),miss}}
 function openCart(){OFN=null;const it=cartItems();
  if(!it.length){dm.innerHTML='<button class="cx x" id="cl" aria-label="Tutup">✕</button><h3>Troli</h3><p>Troli kosong. Tekan ikon troli pada ebook untuk menambah.</p>'}
