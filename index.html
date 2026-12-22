@@ -948,7 +948,7 @@ const cartMsg=(cu)=>{const it=cartItems(),r=cartCalc(),ak=b=>{const a=gk(b);retu
  sg.forEach(b=>{if(plain(b)&&pa[b[1]].length>1){if(dn.has(b[1]))return;dn.add(b[1]);const L=pa[b[1]],ps=L.map(price).filter(Boolean),tot=ps.reduce((s,p)=>s+ +p.v,0);ent.push(["𝗧𝗔𝗝𝗨𝗞:\n"+L.map(x=>"• "+x[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1],"𝗛𝗔𝗥𝗚𝗔 : "+(ps.length?"RM"+pf(+tot.toFixed(2)):"")+(ps.length&&ps.length<L.length?" (+ ebook tanpa harga)":"")]);return}
   const p=price(b);ent.push(["𝗧𝗔𝗝𝗨𝗞: "+b[0],"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+b[1],"𝗛𝗔𝗥𝗚𝗔 : "+(p?"RM"+pf(p.v):""),...pl(b[4].find(i=>st(i)=="on"))])});
  Object.values(gs).forEach(g=>{const bs=it.filter(b=>ak(b)==g.id),hg="𝗛𝗔𝗥𝗚𝗔 : RM"+pf(+g.cost.toFixed(2))+(g.tip?" ("+g.tip+")":"");
-  ent.push(g.full?["𝗧𝗔𝗝𝗨𝗞: "+nm(g.id),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)]:["𝗧𝗔𝗝𝗨𝗞:\n"+bs.map(b=>"• "+b[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)])});
+  ent.push(g.full?["𝗧𝗔𝗝𝗨𝗞: "+nm(g.id)+"\n"+bs.map(b=>"- "+b[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)]:["𝗧𝗔𝗝𝗨𝗞:\n"+bs.map(b=>"• "+b[0]).join("\n"),"𝗣𝗘𝗡𝗨𝗟𝗜𝗦: "+auth(bs.map(b=>b[1])),hg,...pl(g.id)])});
  const part=r.lines.filter(l=>!gs[l.id]&&l.id!="mm"),mml=r.lines.find(l=>l.id=="mm");
  const forms=ent.map(e=>hdr(cu)+e[0]+"\n"+e[1]+"\n\n"+e.slice(2).join("\n")).concat(part.map(l=>hdr(cu)+(isBn(l.id)?"Bundle ":"Promo ")+l.name+": "+l.n+" ebook RM"+pf(+l.cost.toFixed(2))+(l.tip?" ("+l.tip+")":"")));
  const xt=mml?"𝗠𝗶𝘅 & 𝗠𝗮𝘁𝗰𝗵 𝗔𝗺𝗿𝗮: "+mml.n+" ebook RM"+pf(+mml.cost.toFixed(2))+" (jimat RM"+pf(+mml.save.toFixed(2))+")":"";if(xt&&forms.length)forms.push(xt);
