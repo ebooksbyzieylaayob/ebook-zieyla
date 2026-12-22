@@ -189,6 +189,11 @@ h2[hidden]{display:none}
 .bsr{--bf:1;zoom:calc(var(--bf)/var(--z))}.bsr.bsg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;justify-content:stretch}.bsr.bsg .bc{flex:none;width:auto}@media (min-width:820px){.bsr.bsg{grid-template-columns:repeat(6,minmax(0,1fr))}}@media (min-width:1000px){.bsr.bsg{grid-template-columns:repeat(6,minmax(0,1fr))}}@media (min-width:1280px){.bsr.bsg{grid-template-columns:repeat(8,minmax(0,1fr))}}@media (min-width:1700px){.bsr.bsg{grid-template-columns:repeat(8,minmax(0,1fr))}}@media (min-width:2200px){.bsr.bsg{grid-template-columns:repeat(10,minmax(0,1fr))}}
 dialog{max-height:calc(90vh/var(--z))}
 .rvh{display:flex;gap:14px;align-items:center;margin:0 0 14px}.rvh h3{margin-bottom:4px}.rvh img.rvcv{width:72px!important;max-width:72px!important;height:auto!important;border-radius:6px;box-shadow:0 2px 8px #0003;flex:none}
+.fan.mq{display:block;height:158px;margin:18px -24px 0;overflow:hidden;position:relative}
+.mqt{display:flex;gap:12px;width:max-content;padding-top:4px;animation:mqm 120s linear infinite}
+.fan.mq img{position:static!important;height:150px!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important;opacity:1!important;flex:none;border:1px solid #d4b06a99;border-radius:4px;box-shadow:0 8px 20px #000a}
+@keyframes mqm{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.mqt{animation:none}.fan.mq{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -924,7 +929,7 @@ if(CHANNEL)document.getElementById("ch").innerHTML=`<a class="btn alt" href="${C
 document.getElementById("pn").innerHTML=pushBox();pushRefresh();
 document.getElementById("chips").onchange=e=>{au=e.target.value;list()};
 document.getElementById("pubs").onchange=e=>{pu=e.target.value;list()};
-(()=>{const fan=document.getElementById("fan"),ps=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).slice(0,9).map(i=>IMG[imgN(i)]),N=ps.length;if(!N)return;fan.classList.add("cf");fan.innerHTML=ps.map(s=>`<img src="${s}" alt="">`).join("");const im=[...fan.children];let k=0;const put=()=>im.forEach((e,n)=>{let s=((n-k)%N+N)%N;if(s>N/2)s-=N;const x=s==0?[-50,-4,0,1.18,3,1]:s==1?[30,14,8,1,2,1]:s==-1?[-130,14,-8,1,2,1]:[-50,10,0,.8,1,0];e.style.transform=`translateX(${x[0]}%) translateY(${x[1]}px) rotate(${x[2]}deg) scale(${x[3]})`;e.style.zIndex=x[4];e.style.opacity=x[5]});put();if(N<4||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;requestAnimationFrame(()=>requestAnimationFrame(()=>im.forEach(e=>e.style.transition="transform .9s ease,opacity .9s ease")));setInterval(()=>{if(document.hidden)return;k=(k+1)%N;put()},3200)})();
+(()=>{const fan=document.getElementById("fan"),ps=Object.keys(P).filter(i=>st(i)=="on"&&!P[i].h&&IMG[imgN(i)]).sort((x,y)=>imgN(y)-imgN(x)).map(i=>IMG[imgN(i)]),N=ps.length;if(!N)return;fan.classList.add("mq");const it=ps.map(s=>`<img src="${s}" alt="" decoding="async" loading="lazy">`).join("");fan.innerHTML=`<div class="mqt" style="animation-duration:${Math.max(40,N*6)}s">${it}${it}</div>`})();
 window.addEventListener("hashchange",render);setInterval(()=>{document.querySelectorAll(".pc").forEach(c=>{const i=c.querySelector("img[data-p]"),r=c.querySelector(".rb");if(i&&r&&/lagi$/.test(r.textContent)){const n=rib(i.dataset.p);if(n!=r.textContent)r.textContent=n}})},60000);
 try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{try{const u=new URL(e.data&&e.data.url,location.origin);if(u.origin==location.origin){const x=u.hash||"#promo";if(location.hash!=x)location.hash=x;else render()}}catch(_){}})}catch(_){}
 let CART=new Set;try{CART=new Set(JSON.parse(localStorage.getItem("cart")||"[]").filter(t=>B.some(b=>b[0]==t)))}catch(e){}
