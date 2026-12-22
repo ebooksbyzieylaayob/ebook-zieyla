@@ -781,7 +781,7 @@ function openB(i){const b=B[i],p=price(b),ps=b[4].filter(x=>st(x)!="end");
  <div class="pgr"><p style="color:var(--mute)">${b[2]?num(b[2])+(/\D/.test(b[2])?"+":"")+" muka surat":""}</p>${RV[b[0]]&&RV[b[0]].length?`<button class="rvp" data-rv="${i}">⭐ Review</button>`:""}</div></div></div></div><div class="eb">
  <div class="sh"><b>Sinopsis</b></div><p class="sny">${S[b[0]]||"Sinopsis ebook ini akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p></div>
  ${ps.map(x=>`<img src="${IMG[imgN(x)]||""}" alt="Poster ${P[x].n}">`).join("")}
- <div class="bgp obar">${(k=>k?`<button class="btn" ${isBn(k)?`data-bn="${k.slice(2)}"`:`data-pt="${k}"`}>Order</button>`:`<a class="btn" href="#" data-ob="${i}">Order</a>`)(gk(b))}</div>`;
+ <div class="bgp obar">${(k=>k?`<button class="btn" ${isBn(k)?`data-bn="${k.slice(2)}"`:`data-pt="${k}"`} data-f="${i}">Order</button>`:`<a class="btn" href="#" data-ob="${i}">Order</a>`)(gk(b))}</div>`;
  dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close();syncAd()}
 const nz=s=>(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
 function openAsk(){dm.innerHTML=`<button class="cx x" id="cl" aria-label="Tutup">✕</button><h3>Hi <span class="wv">👋🏻</span>, sis berminat dengan ebook yang mana ya? 🥰</h3><p style="color:var(--mute)">Taip tajuk atau nama penulis, kemudian pilih ebook untuk lihat poster dan buat order.</p><div class="cf"><input id="ak" type="search" placeholder="Contoh: Athia" autocomplete="off" enterkeyhint="search" aria-label="Tajuk ebook"></div><div id="ar"></div><a class="btn alt" id="aw" href="${wa("Salam, saya nak tanya tentang ebook.")}" target="_blank" rel="noopener">Tak jumpa? Tanya terus di WhatsApp</a>`;
@@ -803,10 +803,10 @@ dm.addEventListener("click",e=>{const c=e.target.closest("[data-copy],[data-copy
 const bnKey=b=>{const j=BUN.findIndex(g=>g.r.length&&g.t.includes(b[0]));return j<0?null:"bn"+j};
 const isBn=k=>/^bn\d+$/.test(k),nm=k=>isBn(k)?BUN[+k.slice(2)].a:P[k].n,memN=k=>isBn(k)?BUN[+k.slice(2)].t.length:B.filter(b=>b[4].includes(k)).length;
 const gk=b=>{const a=b[4].find(i=>st(i)=="on");if(a&&(Object.keys(tiers(a)).length||FR[a]))return a;return bnKey(b)};
-function openBN(j){const g=BUN[j],bs=g.t.map(t=>B.find(b=>b[0]==t)).filter(Boolean);
+function openBN(j,f){const g=BUN[j],bs=g.t.map(t=>B.find(b=>b[0]==t)).filter(Boolean);if(f!=null&&f!==""){const k=bs.findIndex(b=>B.indexOf(b)==+f);if(k>0)bs.unshift(...bs.splice(k,1))}
  dm.innerHTML=`<button class="cx x" id="cl" aria-label="Tutup">✕</button><h3>${g.a}</h3><p class="deal">${g.r.length?g.r.map(y=>(y[0]==1?"Beli 1":"Beli "+y[0])+" RM"+y[1]).join(" · "):(g.note||"")}</p><p style="color:var(--mute)">${bs.length} ebook dalam bundle ini · tekan tajuk untuk baca sinopsis</p>`+bs.map(b=>`<details class="ps"><summary>${COV[b[0]]?`<img src="${COV[b[0]]}" alt="">`:"<i></i>"}<span><b>${b[0]}</b><small>${b[1]}${b[2]?" · "+num(b[2])+(/\D/.test(b[2])?"+":"")+" muka surat":""}</small>${RV[b[0]]&&RV[b[0]].length?`<button class="rvp rvs" data-rv="${B.indexOf(b)}" data-rvb="bn:${j}">⭐ Review</button>`:""}</span><button class="ad" data-add="${B.indexOf(b)}" aria-label="Tambah ke troli">${ICO_ADD}</button></summary><p>${S[b[0]]||"Sinopsis akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p></details>`).join("")+`<div class="stk"><button class="btn alt" id="pall" data-all="bn${j}">Tambah semua ke troli</button><button class="btn alt" data-cart hidden></button></div>`;
  dlg.showModal();syncAd();document.getElementById("cl").onclick=()=>dlg.close()}
-function openPS(x){const bs=B.filter(b=>b[4].includes(x));if(!bs.length)return showPoster(x,IMG[imgN(x)],"Poster "+P[x].n);
+function openPS(x,f){const bs=B.filter(b=>b[4].includes(x));if(f!=null&&f!==""){const k=bs.findIndex(b=>B.indexOf(b)==+f);if(k>0)bs.unshift(...bs.splice(k,1))}if(!bs.length)return showPoster(x,IMG[imgN(x)],"Poster "+P[x].n);
  const op="";
  dm.innerHTML=`<button class="cx x" id="cl" aria-label="Tutup">✕</button><h3><a href="/promo/${x}/" onclick="return false" style="color:inherit;text-decoration:none;-webkit-touch-callout:default">${P[x].n}</a></h3><p class="deal">${dl(P[x].d)}</p><p style="color:var(--mute)">${bs.length} ebook dalam promo ini · tekan tajuk untuk baca sinopsis</p>`+bs.map(b=>`<details class="ps"${op}><summary>${COV[b[0]]?`<img src="${COV[b[0]]}" alt="">`:"<i></i>"}<span><b>${b[0]}</b><small>${b[1]}${b[2]?" · "+num(b[2])+(/\D/.test(b[2])?"+":"")+" muka surat":""}</small>${RV[b[0]]&&RV[b[0]].length?`<button class="rvp rvs" data-rv="${B.indexOf(b)}" data-rvb="ps:${x}">⭐ Review</button>`:""}</span><button class="ad" data-add="${B.indexOf(b)}" aria-label="Tambah ke troli">${ICO_ADD}</button></summary><p>${S[b[0]]||"Sinopsis akan dikemas kini tidak lama lagi. Tanya kami di WhatsApp jika mahu tahu lebih lanjut."}</p></details>`).join("")+`<div class="stk"><button class="btn alt" id="pall" data-all="${x}">Tambah semua ke troli</button><button class="btn alt" data-cart hidden></button></div>`;
  dlg.showModal();syncAd();document.getElementById("cl").onclick=()=>dlg.close()}
@@ -823,8 +823,8 @@ document.addEventListener("click",e=>{const t=e.target;
  const rmv=t.closest&&t.closest("[data-rm]");if(rmv){const rt=decodeURIComponent(rmv.dataset.rm),rb=B.find(b=>b[0]==rt);(rb?koT(rb):[rt]).forEach(t=>CART.delete(t));saveCart();syncAd();openCart();return}
  if(t.id=="cclr"){CART.clear();saveCart();syncAd();dlg.close();return}
  const pp=t.closest&&t.closest("[data-pp]");if(pp){const x=pp.dataset.pp;return showPoster(x,IMG[imgN(x)],"Poster "+P[x].n)}
- const pt=t.closest&&t.closest('[data-pt]');{const bn=t.closest&&t.closest("[data-bn]");if(bn)return openBN(+bn.dataset.bn)}
- if(pt){document.querySelectorAll('.pt.sel').forEach(e=>e.classList.remove('sel'));document.querySelectorAll('.pt[data-pt="'+pt.dataset.pt+'"]').forEach(e=>e.classList.add('sel'));return openPS(pt.dataset.pt)}
+ const pt=t.closest&&t.closest('[data-pt]');{const bn=t.closest&&t.closest("[data-bn]");if(bn)return openBN(+bn.dataset.bn,bn.dataset.f)}
+ if(pt){document.querySelectorAll('.pt.sel').forEach(e=>e.classList.remove('sel'));document.querySelectorAll('.pt[data-pt="'+pt.dataset.pt+'"]').forEach(e=>e.classList.add('sel'));return openPS(pt.dataset.pt,pt.dataset.f)}
  if(t.dataset.b)return navB(t,+t.dataset.b);
  const ta=t.closest("[data-a]");if(ta){const k=decodeURIComponent(ta.dataset.a);OPN.has(k)?OPN.delete(k):OPN.add(k);const y=ta.getBoundingClientRect().top;list();const n=[...document.querySelectorAll("[data-a]")].find(x=>x.dataset.a==ta.dataset.a);if(n)window.scrollBy(0,n.getBoundingClientRect().top-y);return}
  const tb=t.closest("[data-b]");if(tb)return navB(tb,+tb.dataset.b);
@@ -915,7 +915,7 @@ let RET="";function cartSyn(tt){const b=B.find(x=>x[0]==tt);if(!b)return;const p
  document.getElementById("cl").onclick=()=>dlg.close();document.getElementById("csb").onclick=()=>openCart()}
 dm.addEventListener("click",e=>{const c=e.target.closest("[data-cs]");if(c)cartSyn(decodeURIComponent(c.dataset.cs))});
 dm.addEventListener("keydown",e=>{if(e.key=="Enter"){const c=e.target.closest&&e.target.closest("[data-cs]");if(c)cartSyn(decodeURIComponent(c.dataset.cs))}});
-dlg.addEventListener("close",()=>{RET="";OFN=null});{const lm=/^#ls=(p\d+|bn\d+)$/.exec(location.hash||"");if(lm){history.replaceState(null,"","#home");try{NAV=[];if(lm[1].startsWith("bn")){if(BUN[+lm[1].slice(2)])openBN(+lm[1].slice(2))}else if(P[lm[1]])openPS(lm[1])}catch(e){}}}
+dlg.addEventListener("close",()=>{RET="";OFN=null});{const lm=/^#ls=(p\d+|bn\d+)(?:&t=(.*))?$/.exec(location.hash||"");if(lm){history.replaceState(null,"","#home");try{NAV=[];let fi=null;try{const tt=decodeURIComponent(lm[2]||"");const q=B.findIndex(b=>b[0]==tt);if(q>=0)fi=q}catch(_){}if(lm[1].startsWith("bn")){if(BUN[+lm[1].slice(2)])openBN(+lm[1].slice(2),fi)}else if(P[lm[1]])openPS(lm[1],fi)}catch(e){}}}
 if((location.hash||"")=="#troli"){try{RET=sessionStorage.getItem("ret")||"";sessionStorage.removeItem("ret")}catch(e){}history.replaceState(null,"","#home");try{openCart()}catch(e){}}
 </script>
 </body>
