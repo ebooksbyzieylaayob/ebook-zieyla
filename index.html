@@ -207,7 +207,7 @@ dialog{max-height:calc(90vh/var(--z))}
 <div class="hb"><a class="btn gold" href="#promo">Lihat promosi</a><span id="ch"></span><span id="pn"></span></div>
 <div class="fan" id="fan"></div>
 </header>
-<nav id="nav" aria-label="Menu"><a href="#home" data-v="home">Home</a><a href="#promo" data-v="promo">Promo</a><a href="#bundle" data-v="bundle">Bundle</a><a href="#penulis" data-v="penulis">Penulis</a><a href="#publication" data-v="publication">Senarai Ebook</a><a href="#best-seller" data-v="best">Best Seller</a></nav>
+<nav id="nav" aria-label="Menu"><a href="#home" data-v="home">Home</a><a href="#promo" data-v="promo">Promo</a><a href="#bundle" data-v="bundle">Bundle</a><a href="#penulis" data-v="penulis">Penulis</a><a href="#publication" data-v="publication">eBook</a><a href="#best-seller" data-v="best">Best Seller</a></nav>
 <div class="sw"><input type="search" id="q" placeholder="Cari tajuk atau penulis" aria-label="Cari tajuk atau penulis"><button class="sx" id="qx" aria-label="Padam carian" hidden>✕</button></div>
 <section id="promo"></section>
 <section id="bsec" class="bsec" hidden></section>
@@ -469,7 +469,7 @@ function bestSec(){const s=document.getElementById("bsec");if(!s)return;let L=B.
 function list(){bestSec();const el=document.getElementById("list"),lh=document.getElementById("lh");
  if(view=="promo"||view=="bundle"||view=="akan"||view=="best"||(view=="home"&&!q)){el.innerHTML="";lh.hidden=true;return}
  lh.hidden=false;lh.textContent=q?"Hasil carian":"Semua ebook";
- const gk=view=="publication"?(b=>"Senarai ebook (A–Z)"):(b=>b[1]);
+ const gk=view=="publication"?(b=>"Senarai eBook (A–Z)"):(b=>b[1]);
  const f=B.filter(b=>(view!="penulis"||!au||b[1]==au)&&qm(b[0]+" "+b[1]));
  const g={};f.forEach(b=>(g[gk(b)]??=[]).push(b));if(view=="publication")Object.values(g).forEach(a=>a.sort((x,y)=>x[0].localeCompare(y[0])));
  const ord=(x,y)=>x[0]==OTH?1:y[0]==OTH?-1:x[0].localeCompare(y[0]);
