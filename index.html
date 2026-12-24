@@ -1068,21 +1068,21 @@ var o=document.createElement("div");o.setAttribute("role","dialog");o.setAttribu
 o.innerHTML='<style>@keyframes ttf{from{opacity:0}to{opacity:1}}</style><div style="max-width:380px;width:100%;background:var(--bg,#fbf5ef);color:var(--ink,#2b1620);border:1px solid var(--gold,#b8832a);border-radius:16px;padding:22px 20px;font:14px/1.6 Figtree,system-ui,sans-serif;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)"><div style="font-size:24px;margin-bottom:4px">🌐</div><h3 style="margin:0 0 10px;font:600 19px Cormorant Garamond,Georgia,serif">Buka di browser</h3><p style="margin:0 0 10px">Supaya pesanan boleh dihantar terus ke WhatsApp, sila buka website ini melalui browser.</p><p style="margin:0 0 6px">1. Tekan <b style="font-size:18px;letter-spacing:2px">•••</b> di penjuru atas skrin</p><p style="margin:0">2. Pilih <b>Open in browser</b> / <b>Buka dalam pelayar</b></p></div>';
 function c(){try{sessionStorage.setItem("ttx","1")}catch(e){}o.remove()}
 o.addEventListener("click",function(e){if(e.target===o||e.target.tagName=="BUTTON")c()});
-function s(){document.body.appendChild(o)}if(document.body)s();else addEventListener("DOMContentLoaded",s)})()</script><script>(function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+function s(){document.body.appendChild(o)}if(document.body)s();else addEventListener("DOMContentLoaded",s)})()</script><script>(function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;try{if(localStorage.getItem("hcs")||localStorage.getItem("hcp"))return}catch(e){}
 function go(){var hb=document.querySelector(".hero .hb");if(!hb)return;hb.style.position="relative";
 var cur=document.createElement("span");cur.setAttribute("aria-hidden","true");cur.style.cssText="position:absolute;left:0;top:0;width:18px;height:21px;pointer-events:none;z-index:6;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))";
 cur.innerHTML='<svg width="18" height="21" viewBox="0 0 24 28" fill="none"><path d="M3 2v21l5.2-5 3.6 8.2 3.6-1.6-3.6-8.1H19L3 2z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';hb.appendChild(cur);
 var stop=false,runs=0;function halt(){stop=true;cur.remove()}
-hb.addEventListener("click",halt,true);
+hb.addEventListener("click",function(e){if(e.target.closest("#ch .btn,[data-push]")){try{localStorage.setItem("hcp","1")}catch(x){}}halt()},true);
 function pt(el){var a=el.getBoundingClientRect(),b=hb.getBoundingClientRect();return[a.left-b.left+a.width*.55,a.top-b.top+a.height*.5]}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function mv(from,to,ms){return cur.animate([{transform:"translate("+from[0]+"px,"+from[1]+"px)",opacity:1},{transform:"translate("+to[0]+"px,"+to[1]+"px)",opacity:1}],{duration:ms,easing:"ease-in-out",fill:"forwards"}).finished}
 function tap(el,p){cur.animate([{transform:"translate("+p[0]+"px,"+p[1]+"px) scale(1)"},{transform:"translate("+p[0]+"px,"+p[1]+"px) scale(.82)"},{transform:"translate("+p[0]+"px,"+p[1]+"px) scale(1)"}],{duration:450,easing:"ease-in-out",fill:"forwards"});el.animate([{transform:"scale(1)"},{transform:"scale(.95)"},{transform:"scale(1)"}],{duration:450,easing:"ease-in-out"});return wait(700)}
 function fade(p){return cur.animate([{transform:"translate("+p[0]+"px,"+p[1]+"px)",opacity:1},{transform:"translate("+p[0]+"px,"+p[1]+"px)",opacity:0}],{duration:600,fill:"forwards"}).finished}
-async function loop(){await wait(2500);while(!stop&&runs<4){runs++;var t=[document.querySelector("#ch .btn"),document.querySelector("#pn [data-push]")].filter(function(x){return x&&x.getBoundingClientRect().width>0});if(!t.length)return;
+async function loop(){await wait(2500);while(!stop&&runs<1){runs++;try{localStorage.setItem("hcs","1")}catch(e){}var t=[document.querySelector("#ch .btn"),document.querySelector("#pn [data-push]")].filter(function(x){return x&&x.getBoundingClientRect().width>0});if(!t.length)return;
 var w=hb.getBoundingClientRect().width,p0=[w*.8,52];try{var p=pt(t[0]);await mv(p0,p,1600);if(stop)return;await tap(t[0],p);
 if(t[1]){var q=pt(t[1]);await mv(p,q,1300);if(stop)return;await tap(t[1],q);p=q}await fade(p)}catch(e){return}
-await wait(5000)}halt()}
+}halt()}
 loop()}
 if(document.readyState!="loading")go();else addEventListener("DOMContentLoaded",go)})()</script></body>
 </html>
