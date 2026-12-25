@@ -1105,14 +1105,17 @@ var w=hb.getBoundingClientRect().width,p0=[w*.8,52];try{var p=pt(t[0]);await mv(
 if(t[1]){var q=pt(t[1]);await mv(p,q,1300);if(stop)return;await tap(t[1],q);p=q}await fade(p)}catch(e){return}
 }halt()}
 loop()}
-if(document.readyState!="loading")go();else addEventListener("DOMContentLoaded",go)})()</script><script>(function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var S=new WeakMap(),V=22,last=0;
-function g(el){var s=S.get(el);if(!s){s={p:el.scrollLeft,pause:performance.now()+3000,back:0};S.set(el,s);["pointerdown","touchstart","wheel","mousedown"].forEach(function(e){el.addEventListener(e,function(){var t=S.get(el);t.pause=performance.now()+5000;t.p=el.scrollLeft;t.back=0;el.style.scrollSnapType=""},{passive:true})})}return s}
-function tick(t){requestAnimationFrame(tick);var dt=Math.min(t-last,64);last=t;if(document.hidden||document.querySelector("dialog[open]"))return;
-document.querySelectorAll(".strip.nws,.bsr:not(.bsg)").forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||el.scrollWidth<=el.clientWidth+4)return;var s=g(el),max=el.scrollWidth-el.clientWidth;
-if(t<s.pause){return}
-if(Math.abs(el.scrollLeft-s.p)>3&&!s.back){s.p=el.scrollLeft;s.pause=t+5000;el.style.scrollSnapType="";return}
-if(s.back){if(el.scrollLeft<=2){s.back=0;s.p=0;s.pause=t+3000}return}
-el.style.scrollSnapType="none";s.p+=V*dt/1000;if(s.p>=max){s.p=max;el.scrollLeft=max;s.back=1;s.pause=t+2500;setTimeout(function(){el.scrollTo({left:0,behavior:"smooth"})},2500);return}el.scrollLeft=s.p})}
+if(document.readyState!="loading")go();else addEventListener("DOMContentLoaded",go)})()</script><script>(function(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var S=new WeakMap(),n=0;
+function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function g(el){var s=S.get(el);if(!s){s={next:performance.now()+3500+n*1800,a:null};n++;S.set(el,s);["pointerdown","touchstart","wheel","mousedown"].forEach(function(e){el.addEventListener(e,function(){var t=S.get(el);t.a=null;t.next=performance.now()+7000;el.style.scrollSnapType=""},{passive:true})})}return s}
+function go(el,s,to,d,t){s.a={f:el.scrollLeft,to:to,t0:t,d:d};el.style.scrollSnapType="none"}
+function tick(t){requestAnimationFrame(tick);if(document.hidden||document.querySelector("dialog[open]"))return;
+document.querySelectorAll(".strip.nws,.bsr:not(.bsg)").forEach(function(el){var s=g(el);
+if(s.a){var k=Math.min(1,(t-s.a.t0)/s.a.d);el.scrollLeft=s.a.f+(s.a.to-s.a.f)*ease(k);if(k>=1){s.a=null;s.next=t+4500;el.style.scrollSnapType=""}return}
+if(t<s.next)return;var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||el.scrollWidth<=el.clientWidth+4){s.next=t+1500;return}
+var c=el.children,o=c[0].offsetLeft,cur=el.scrollLeft,max=el.scrollWidth-el.clientWidth,to=-1;
+for(var i=0;i<c.length;i++){var x=c[i].offsetLeft-o;if(x>cur+6){to=x;break}}
+if(to<0||cur>=max-4)go(el,s,0,1600,t);else go(el,s,Math.min(to,max),1100,t)})}
 requestAnimationFrame(tick)})();</script>
 </body>
 </html>
