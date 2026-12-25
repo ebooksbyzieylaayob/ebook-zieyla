@@ -4,7 +4,7 @@ const BATCH=35;
 export async function onRequestPost({request,env}){
   const e=noKV(env)||authed(request,env);if(e)return e;
   let b;try{b=await request.json()}catch{return json({error:'bad'},400)}
-  const title=String(b.title||'eBooks by Zieyla Ayob').slice(0,80),body=String(b.body||'').slice(0,200);
+  const title=String(b.title||'eBooks Shop').slice(0,80),body=String(b.body||'').slice(0,200);
   let url=String(b.url||'/#promo');if(!url.startsWith('/'))url='/#promo';
   if(!body)return json({error:'Mesej kosong'},400);
   const v=await vapid(env);
