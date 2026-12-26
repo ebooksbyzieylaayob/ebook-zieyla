@@ -394,7 +394,7 @@ const B=[
 ["Sir Iskandar: Khilaf Semalam","Faa Lynda","490",16,["p9"]],
 ["Puteri Kesayangan Sir Lecturer","Fahizah Reena","514",13,["p10"]],
 ["Simpan Saja Suamimu Itu","Rissa Ahdiya","691",null,["p11"]],
-["Bukan Suami Idaman Elaine","Fieyza Fadlina","537",19,["p12"]],
+["Bukan Suami Idaman Elaine","Feyza Fadlina","537",19,["p12"]],
 ["Taim Hayyaz: Misi Cinta XXXL","Sadgurlly","621",19,["p12"]],
 ["In Love, Tengku","Suri Mohamad","412",null,["p13"]],
 ["Mr. Pilot Falls in Love","Ninie Fadli","358",null,["p13"]],
@@ -940,9 +940,9 @@ function openB(i){const b=B[i],p=price(b),ps=b[4].filter(x=>st(x)!="end");
  <div class="bgp obar">${(k=>k?`<button class="btn" ${isBn(k)?`data-bn="${k.slice(2)}"`:`data-pt="${k}"`} data-f="${i}">Order</button>`:`<a class="btn" href="#" data-ob="${i}">Order</a>`)(gk(b))}</div>`;
  dlg.showModal();document.getElementById("cl").onclick=()=>dlg.close();{const sb=document.getElementById("sbt");if(sb)sb.onclick=()=>{const q=document.getElementById("sny"),o=q.style.display=="none";q.style.display=o?"":"none";sb.textContent=o?"Tutup sinopsis ▴":"Baca sinopsis ▾"}}syncAd()}
 const nz=s=>(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
-function openAsk(){dm.innerHTML=`<button class="cx x" id="cl" aria-label="Tutup">✕</button><h3>Hi <span class="wv">👋🏻</span>, sis berminat dengan ebook yang mana ya? 🥰</h3><p style="color:var(--mute)">Taip tajuk atau nama penulis, kemudian pilih ebook untuk lihat poster dan buat order.</p><div class="cf"><input id="ak" type="search" placeholder="Contoh: Athia" autocomplete="off" enterkeyhint="search" aria-label="Tajuk ebook"></div><div id="ar"></div><a class="btn alt" id="aw" href="${wa("Salam, saya nak tanya tentang ebook.")}" target="_blank" rel="noopener">Tak jumpa? Tanya terus di WhatsApp</a>`;
+function openAsk(){dm.innerHTML=`<button class="cx x" id="cl" aria-label="Tutup">✕</button><h3>Hi <span class="wv">👋🏻</span>, sis berminat dengan ebook yang mana ya? 🥰</h3><p style="color:var(--mute)">Taip tajuk atau nama penulis, kemudian pilih ebook untuk lihat poster dan buat order.</p><div class="cf"><input id="ak" type="search" placeholder="Contoh: Athia" autocomplete="off" enterkeyhint="search" aria-label="Tajuk ebook"></div><div id="ar"></div><a class="btn alt" id="aw" style="display:none" href="${wa("Salam, saya nak tanya tentang ebook.")}" target="_blank" rel="noopener">Tak jumpa? Tanya terus di WhatsApp</a>`;
  const inp=document.getElementById("ak"),res=document.getElementById("ar"),aw=document.getElementById("aw");
- inp.oninput=()=>{const q=nz(inp.value),ws=q.split(" ").filter(Boolean);aw.href=wa("Salam, saya nak tanya tentang ebook"+(inp.value.trim()?": "+inp.value.trim():"."));
+ inp.oninput=()=>{const q=nz(inp.value),ws=q.split(" ").filter(Boolean);aw.href=wa("Salam, saya nak tanya tentang ebook"+(inp.value.trim()?": "+inp.value.trim():"."));aw.style.display=ws.length?"":"none";
   if(!ws.length){res.innerHTML="";return}
   const m=B.map((b,i)=>[b,i,nz(b[0]),nz(b[1])]).filter(x=>ws.every(w=>(x[2]+" "+x[3]).includes(w))).sort((x,y)=>(y[2].startsWith(q)-x[2].startsWith(q))||x[2].localeCompare(y[2])).slice(0,8);
   const rs="display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;color:inherit;font:inherit;cursor:pointer",
