@@ -430,7 +430,7 @@ const B=[
 const M=["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogos","Sep","Okt","Nov","Dis"];
 const T=new Date(),td=T.getFullYear()+"-"+String(T.getMonth()+1).padStart(2,"0")+"-"+String(T.getDate()).padStart(2,"0");
 const fd=s=>{const[a,b,c]=s.split("-");return +c+" "+M[b-1]+" "+a};
-const st=id=>{const p=P[id];return p.s&&td<p.s?"soon":p.e&&td>p.e?"end":"on"};
+const st=id=>{const p=P[id];return p.s&&td<p.s&&!p.pre?"soon":p.e&&td>p.e?"end":"on"};
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
 const posterUrl=(x,ts)=>(ts&&ts.length&&typeof PK!="undefined"&&PK[x]?[...new Set(ts.map(t=>PK[x][t]||imgN(x)))]:[imgN(x),...(P[x].x||[])]).map(k=>IMG[k]).filter(v=>v&&v.startsWith("p/")).map(v=>"https://ebookszieylaayob.pages.dev/"+v).join("\n");
 const dl=d=>d.split(" · ").map(s=>{const m=s.match(/\s*\((?:harga )?asal (RM[\d.]+)\)/);return m?'<s class="ho">'+m[1]+'</s> '+s.replace(m[0],""):s}).join(" | ");
@@ -450,7 +450,7 @@ const bsOf=b=>BS.has(b[0])?`<span class="bs">★ Best Seller</span>`:"";
 const LBL={"Athia":"💔 Sad Ending"};const lbOf=b=>LBL[b[0]]?`<span class="lb">${LBL[b[0]]}</span>`:"";
 const ppOf=b=>{const a=b[4].find(i=>st(i)=="on"&&IMG[imgN(i)]);return a?` data-pp="${a}" title="Tekan untuk lihat poster promo"`:""};
 const bfOf=b=>{const a=b[4].find(i=>st(i)=="on"&&P[i].bf);return a?`<em class="bf">${P[a].bf}</em>`:""};
-const price=b=>{const a=b[4].find(i=>st(i)=="on"||P[i].pre&&st(i)=="soon");
+const price=b=>{const a=b[4].find(i=>st(i)=="on");
  if(a){const v=b[5]??P[a].pp;if(v)return{v,old:b[3]&&b[3]>v?b[3]:0,pr:1,tag:P[a].n}}
  return b[3]?{v:b[3]}:null};
 const pcard=id=>{const p=P[id],s=st(id);
