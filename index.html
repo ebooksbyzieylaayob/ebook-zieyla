@@ -1507,13 +1507,19 @@ var cv=box.querySelector("canvas"),cx=cv.getContext("2d"),rm=matchMedia("(prefer
 var W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),P=[],raf=0,last=0,ac=null,mute=false,open=false,nb=null,lastSnd=0;
 function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
 var cols=["#ffd98a","#ff9fb8","#ffe9c4","#f4b6ff","#9fd8ff","#ffb37a"];
-function burst(x,y,snd){if(rm)return;var c=cols[Math.floor(Math.random()*cols.length)],n=46,s=1.1+Math.random()*.9;
-for(var i=0;i<n;i++){var a=Math.PI*2*i/n+Math.random()*.2,v=s*(.55+Math.random()*.5);P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.0055+Math.random()*.004,c:c})}
+var R=[];
+function burst(x,y,snd){if(rm)return;var c=cols[Math.floor(Math.random()*cols.length)],c2=cols[Math.floor(Math.random()*cols.length)],big=Math.min(W,H)/300,n=110;
+for(var i=0;i<n;i++){var a=Math.PI*2*i/n+Math.random()*.08,ring=i%3===0,v=(ring?2.1:3.5)*big*(.85+Math.random()*.3);P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.0075+Math.random()*.003,c:ring?c2:c,r:ring?1.7:2.3})}
 if(snd!==false)boom()}
-function loop(t){raf=requestAnimationFrame(loop);cx.globalCompositeOperation="source-over";cx.clearRect(0,0,W,H);cx.globalCompositeOperation="lighter";
-for(var i=P.length-1;i>=0;i--){var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.012;p.l-=p.d;if(p.l<=0){P.splice(i,1);continue}
-cx.globalAlpha=Math.min(1,p.l)*.85;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,1.8,0,6.283);cx.fill()}
-cx.globalAlpha=1;if(t-last>2200&&P.length<260){last=t;burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.4))}}
+function rocket(){if(rm)return;var tx=W*(.18+Math.random()*.64),ty=H*(.14+Math.random()*.3);R.push({x:tx+(Math.random()*60-30),y:H+10,tx:tx,ty:ty,vy:-(H-ty)/70})}
+function loop(t){raf=requestAnimationFrame(loop);cx.globalCompositeOperation="destination-out";cx.globalAlpha=.16;cx.fillStyle="#000";cx.fillRect(0,0,W,H);
+cx.globalCompositeOperation="lighter";
+for(var k=R.length-1;k>=0;k--){var r=R[k];r.y+=r.vy;r.x+=(r.tx-r.x)*.02;cx.globalAlpha=.9;cx.fillStyle="#ffe9c4";cx.beginPath();cx.arc(r.x,r.y,2,0,6.283);cx.fill();
+if(r.y<=r.ty){R.splice(k,1);burst(r.x,r.y)}}
+for(var i=P.length-1;i>=0;i--){var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.972;p.vy=p.vy*.972+.025;p.l-=p.d;if(p.l<=0){P.splice(i,1);continue}
+var a=Math.min(1,p.l*1.3);cx.fillStyle=p.c;cx.globalAlpha=a*.09;cx.beginPath();cx.arc(p.x,p.y,p.r*3,0,6.283);cx.fill();
+cx.globalAlpha=a*(p.l<.4?.6+.4*Math.sin(t/90+i):1);cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}
+cx.globalAlpha=1;if(t-last>1700&&P.length<500){last=t;rocket()}}
 function audio(){if(ac||mute)return;try{var C=window.AudioContext||window.webkitAudioContext;ac=new C()}catch(e){}if(ac&&ac.state==="suspended"&&ac.resume)ac.resume()}
 function noise(sec){var n=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;return b}
 function boom(){if(mute||!ac||ac.state!=="running")return;var t=ac.currentTime;if(t-lastSnd<.5)return;lastSnd=t;
@@ -1526,7 +1532,7 @@ for(var k=0;k<9;k++){var tt=t+.3+Math.random()*.9,c=ac.createBufferSource();c.bu
 var q=ac.createGain();q.gain.setValueAtTime(.0001,tt);q.gain.exponentialRampToValueAtTime(.06,tt+.004);q.gain.exponentialRampToValueAtTime(.0001,tt+.05);c.connect(h);h.connect(q);q.connect(m);c.start(tt,Math.random()*.5,.06)}}catch(e){}}
 function start(){if(open)return;open=true;size();box.classList.add("on");document.documentElement.style.overflow="hidden";
 requestAnimationFrame(function(){box.classList.add("show")});audio();
-if(!rm){raf=requestAnimationFrame(loop);setTimeout(function(){burst(W*.5,H*.2)},600)}}
+if(!rm){raf=requestAnimationFrame(loop);setTimeout(rocket,500);setTimeout(rocket,1300)}}
 function close(){if(!open)return;open=false;try{localStorage.setItem(K,"1")}catch(e){}
 box.classList.remove("show");setTimeout(function(){box.classList.remove("on");cancelAnimationFrame(raf);P.length=0;document.documentElement.style.overflow="";try{ac&&ac.close()}catch(e){}ac=null},1200)}
 box.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;audio();if(ac&&ac.state==="suspended"&&ac.resume)ac.resume();burst(e.clientX,e.clientY)});
