@@ -1500,7 +1500,8 @@ requestAnimationFrame(tick)})();</script>
 <div class="nyt" id="nyt">🔊 Ketik skrin untuk bunyi letupan</div><img class="nyi" src="ny27.jpg" alt="Selamat Tahun Baru 2027 kepada semua pembaca - eBooks Shop by Zieyla Ayob">
 <button class="nygo" type="button">Mula Membaca 📖</button></div>
 <script>(function(){
-try{if(Date.now()>=new Date("2027-01-04T00:00:00+08:00").getTime())return}catch(e){}
+try{var _n=Date.now();if(_n<new Date("2027-01-01T00:00:00+08:00").getTime()||_n>=new Date("2027-01-04T00:00:00+08:00").getTime())return}catch(e){}
+var K="ny27v2";try{if(localStorage.getItem(K))return}catch(e){}
 var box=document.getElementById("ny27");if(!box)return;
 var cv=box.querySelector("canvas"),cx=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),P=[],raf=0,last=0,ac=null,mute=false,open=false,nb=null,lastSnd=0,unl=0;
@@ -1531,7 +1532,7 @@ var q=ac.createGain();q.gain.setValueAtTime(.0001,tt);q.gain.exponentialRampToVa
 function start(){if(open)return;open=true;size();box.classList.add("on");document.documentElement.style.overflow="hidden";
 requestAnimationFrame(function(){box.classList.add("show")});audio();
 if(!rm){raf=requestAnimationFrame(loop);setTimeout(rocket,400);setTimeout(rocket,1200)}}
-function close(){if(!open)return;open=false;
+function close(){if(!open)return;open=false;try{localStorage.setItem(K,"1")}catch(e){}
 box.classList.remove("show");setTimeout(function(){box.classList.remove("on");cancelAnimationFrame(raf);P.length=0;document.documentElement.style.overflow="";try{ac&&ac.close()}catch(e){}ac=null},1200)}
 ["pointerup","touchend","click","keydown"].forEach(function(ev){box.addEventListener(ev,function(){audio()},{passive:true})});
 box.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;audio();burst(e.clientX,e.clientY)});
