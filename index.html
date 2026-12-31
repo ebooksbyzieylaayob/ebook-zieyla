@@ -1485,33 +1485,26 @@ for(var i=0;i<c.length;i++){var x=c[i].offsetLeft-o;if(x>cur+6){to=x;break}}
 if(to<0||cur>=max-4)go(el,s,0,1600,t);else go(el,s,Math.min(to,max),1100,t)})}
 requestAnimationFrame(tick)})();</script>
 <script>if(matchMedia("(prefers-reduced-motion:reduce)").matches){var v=document.getElementById("bkv");if(v&&v.pauseAnimations)v.pauseAnimations()}</script><style>
-#ny27{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 30%,#3a1226 0%,#1d0a14 60%,#12060c 100%);opacity:0;transition:opacity 1.2s ease}
+#ny27{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px;background:radial-gradient(ellipse at 50% 30%,#2a1020 0%,#12060c 75%);opacity:0;transition:opacity 1.2s ease}
 #ny27.on{display:flex}#ny27.show{opacity:1}
-#ny27 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#ny27 .nyc{position:relative;max-width:420px;width:100%;text-align:center;color:#f6e9e2;padding:34px 24px 26px;border-radius:22px;background:rgba(42,13,26,.62);border:1px solid rgba(224,178,92,.45);box-shadow:0 10px 50px rgba(0,0,0,.45);backdrop-filter:blur(3px);transform:translateY(14px) scale(.98);transition:transform 1.4s ease .3s,opacity 1.4s ease .3s;opacity:0}
-#ny27.show .nyc{transform:none;opacity:1}
-#ny27 .nyk{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#e0b25c;margin:0 0 10px}
-#ny27 h2{font:600 30px/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px;color:#fff3dc}
-#ny27 .nyy{font:700 54px/1.1 Georgia,"Times New Roman",serif;margin:0 0 14px;color:#e0b25c}
-#ny27 p.nym{font-size:15px;line-height:1.65;margin:0 0 18px;color:#f1dfd8}
-#ny27 .nys{font-size:13px;color:#d9bfc5;margin:0 0 18px}
-#ny27 button.nygo{font:600 15px/1 inherit;border:0;border-radius:999px;padding:13px 28px;background:#e0b25c;color:#2a0d1a;cursor:pointer}
-#ny27 button.nyx,#ny27 button.nysn{position:absolute;top:10px;border:0;background:transparent;color:#e8d3cf;font-size:20px;line-height:1;cursor:pointer;padding:6px 9px;border-radius:50%}
+#ny27 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#ny27 .nyi{position:relative;z-index:1;width:min(94vw,calc(100vh - 150px),640px);aspect-ratio:1/1;border-radius:16px;object-fit:cover;box-shadow:0 10px 50px rgba(0,0,0,.55);transform:scale(.97);opacity:0;transition:transform 1.4s ease .3s,opacity 1.4s ease .3s}
+#ny27.show .nyi{transform:none;opacity:1}
+#ny27 button.nygo{position:relative;z-index:3;font:600 15px/1 inherit;border:0;border-radius:999px;padding:13px 28px;background:#e0b25c;color:#2a0d1a;cursor:pointer}
+#ny27 button.nyx,#ny27 button.nysn{position:absolute;z-index:3;top:10px;border:0;background:rgba(0,0,0,.35);color:#f1e3df;font-size:20px;line-height:1;cursor:pointer;padding:8px 11px;border-radius:50%}
 #ny27 button.nyx{right:10px}#ny27 button.nysn{left:10px;font-size:18px}
-#ny27 .nyh{font-size:11.5px;color:#b79ea6;margin-top:12px}
-@media(prefers-reduced-motion:reduce){#ny27,#ny27 .nyc{transition:none}}
+@media(prefers-reduced-motion:reduce){#ny27,#ny27 .nyi{transition:none}}
 </style>
-<div id="ny27" role="dialog" aria-modal="true" aria-label="Ucapan Tahun Baharu"><canvas></canvas>
-<div class="nyc"><button class="nysn" type="button" aria-label="Bunyi" title="Bunyi">🔊</button><button class="nyx" type="button" aria-label="Tutup">✕</button>
-<p class="nyk">eBooks Shop</p><h2>Selamat Tahun Baharu</h2><div class="nyy">2027</div>
-<p class="nym">Terima kasih kerana terus menyokong kami. Semoga tahun baharu ini dipenuhi kebahagiaan, rezeki yang murah dan banyak cerita indah untuk dibaca.</p>
-<p class="nys">- eBooks Shop by Zieyla Ayob</p><button class="nygo" type="button">Mula Membaca 📖</button><div class="nyh">Ketik skrin untuk bunga api</div></div></div>
+<div id="ny27" role="dialog" aria-modal="true" aria-label="Ucapan Tahun Baru 2027"><canvas></canvas>
+<button class="nysn" type="button" aria-label="Bunyi" title="Bunyi">🔊</button><button class="nyx" type="button" aria-label="Tutup">✕</button>
+<img class="nyi" src="ny27.jpg" alt="Selamat Tahun Baru 2027 kepada semua pembaca - eBooks Shop by Zieyla Ayob">
+<button class="nygo" type="button">Mula Membaca 📖</button></div>
 <script>(function(){
 try{if(Date.now()>=new Date("2027-01-04T00:00:00+08:00").getTime())return}catch(e){}
 var K="ny27seen";try{if(localStorage.getItem(K))return}catch(e){}
 var box=document.getElementById("ny27");if(!box)return;
 var cv=box.querySelector("canvas"),cx=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-var W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),P=[],raf=0,tmr=0,last=0,ac=null,mute=false,open=false;
+var W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),P=[],raf=0,last=0,ac=null,mute=false,open=false,nb=null,lastSnd=0;
 function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
 var cols=["#ffd98a","#ff9fb8","#ffe9c4","#f4b6ff","#9fd8ff","#ffb37a"];
 function burst(x,y,snd){if(rm)return;var c=cols[Math.floor(Math.random()*cols.length)],n=46,s=1.1+Math.random()*.9;
@@ -1520,21 +1513,23 @@ if(snd!==false)boom()}
 function loop(t){raf=requestAnimationFrame(loop);cx.globalCompositeOperation="source-over";cx.clearRect(0,0,W,H);cx.globalCompositeOperation="lighter";
 for(var i=P.length-1;i>=0;i--){var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.012;p.l-=p.d;if(p.l<=0){P.splice(i,1);continue}
 cx.globalAlpha=Math.min(1,p.l)*.85;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,1.8,0,6.283);cx.fill()}
-cx.globalAlpha=1;if(t-last>1900&&P.length<260){last=t;burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.4))}}
-function audio(){if(ac||mute)return;try{var C=window.AudioContext||window.webkitAudioContext;ac=new C()}catch(e){}if(ac&&ac.state==="suspended")ac.resume&&ac.resume()}
-function boom(){if(mute||!ac||ac.state!=="running")return;try{var t=ac.currentTime,len=ac.sampleRate*1.4,b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);
-for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
-var s=ac.createBufferSource();s.buffer=b;var f=ac.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(120,t+1.1);
-var g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+1.3);
-s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t);
-for(var k=0;k<7;k++){var o=ac.createOscillator(),q=ac.createGain(),tt=t+.25+Math.random()*.7;o.type="triangle";o.frequency.value=1800+Math.random()*1800;
-q.gain.setValueAtTime(.0001,tt);q.gain.exponentialRampToValueAtTime(.025,tt+.005);q.gain.exponentialRampToValueAtTime(.0001,tt+.05);o.connect(q);q.connect(ac.destination);o.start(tt);o.stop(tt+.06)}}catch(e){}}
+cx.globalAlpha=1;if(t-last>2200&&P.length<260){last=t;burst(W*(.15+Math.random()*.7),H*(.12+Math.random()*.4))}}
+function audio(){if(ac||mute)return;try{var C=window.AudioContext||window.webkitAudioContext;ac=new C()}catch(e){}if(ac&&ac.state==="suspended"&&ac.resume)ac.resume()}
+function noise(sec){var n=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;return b}
+function boom(){if(mute||!ac||ac.state!=="running")return;var t=ac.currentTime;if(t-lastSnd<.5)return;lastSnd=t;
+try{if(!nb)nb=noise(1);var m=ac.createGain();m.gain.value=.5;m.connect(ac.destination);
+var o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(38,t+.5);
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(g);g.connect(m);o.start(t);o.stop(t+.75);
+var s=ac.createBufferSource();s.buffer=nb;var f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=500;var g2=ac.createGain();
+g2.gain.setValueAtTime(.0001,t);g2.gain.exponentialRampToValueAtTime(.5,t+.01);g2.gain.exponentialRampToValueAtTime(.0001,t+.45);s.connect(f);f.connect(g2);g2.connect(m);s.start(t);s.stop(t+.5);
+for(var k=0;k<9;k++){var tt=t+.3+Math.random()*.9,c=ac.createBufferSource();c.buffer=nb;var h=ac.createBiquadFilter();h.type="bandpass";h.frequency.value=3000+Math.random()*3000;h.Q.value=.8;
+var q=ac.createGain();q.gain.setValueAtTime(.0001,tt);q.gain.exponentialRampToValueAtTime(.06,tt+.004);q.gain.exponentialRampToValueAtTime(.0001,tt+.05);c.connect(h);h.connect(q);q.connect(m);c.start(tt,Math.random()*.5,.06)}}catch(e){}}
 function start(){if(open)return;open=true;size();box.classList.add("on");document.documentElement.style.overflow="hidden";
 requestAnimationFrame(function(){box.classList.add("show")});audio();
-if(!rm){raf=requestAnimationFrame(loop);setTimeout(function(){burst(W*.5,H*.22)},600)}}
+if(!rm){raf=requestAnimationFrame(loop);setTimeout(function(){burst(W*.5,H*.2)},600)}}
 function close(){if(!open)return;open=false;try{localStorage.setItem(K,"1")}catch(e){}
 box.classList.remove("show");setTimeout(function(){box.classList.remove("on");cancelAnimationFrame(raf);P.length=0;document.documentElement.style.overflow="";try{ac&&ac.close()}catch(e){}ac=null},1200)}
-box.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;audio();var r=ac&&ac.state==="suspended"?ac.resume():0;burst(e.clientX,e.clientY)});
+box.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;audio();if(ac&&ac.state==="suspended"&&ac.resume)ac.resume();burst(e.clientX,e.clientY)});
 box.querySelector(".nyx").onclick=close;box.querySelector(".nygo").onclick=close;
 var sn=box.querySelector(".nysn");sn.onclick=function(){mute=!mute;sn.textContent=mute?"🔇":"🔊";if(!mute)audio()};
 document.addEventListener("keydown",function(e){if(open&&e.key==="Escape")close()});
